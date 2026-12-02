@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 9 Independent Writing Guide: Writing About Poetry</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover { background: #0f766e; }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    p, li { font-size: 0.94rem; }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    li { margin-bottom: 5px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .box-accent {
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .quote-example {
+      font-family: Georgia, serif;
+      background: #fff;
+      border-left: 3px solid var(--accent);
+      padding: 6px 10px;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .indent-quote {
+      margin-left: 24px;
+      font-style: italic;
+      display: block;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checklist input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header { color: #000; background: #f1f5f9; border: 1px solid #cbd5e1; }
+      .badge { border: 1px solid #94a3b8; color: #000; }
+      .print-btn { display: none; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Unit 9: Writing About Poetry — Student Guide</h1>
+        <p>Independent Writing Task: Write a thoughtful critical commentary on a poem.</p>
+        <div class="badge-group">
+          <span class="badge">Length: 350–400 words</span>
+          <span class="badge">Structure: At least 3 paragraphs</span>
+          <span class="badge">Stage 9 English</span>
+        </div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print Guide</button>
+    </header>
+
+    <!-- STEP 1 -->
+    <section>
+      <h2><span class="step-num">Step 1</span> Choose Your Text &amp; Generate Ideas</h2>
+      <p>Select <strong>one</strong> of the following to analyse:</p>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Option A</h3>
+          <p>A famous poem in your own language (with English translations of quotes).</p>
+        </div>
+        <div class="box">
+          <h3>Option B</h3>
+          <p>A poem that you have studied at school.</p>
+        </div>
+        <div class="box">
+          <h3>Option C</h3>
+          <p>A song whose lyrics you find particularly interesting.</p>
+        </div>
+      </div>
+      <p style="margin-top: 12px;"><strong>Before writing, note down:</strong> (1) What is the main subject matter or theme? (2) What 2–3 key points will you make? (3) What techniques, imagery, and exact quotes support your ideas? (4) What effect does it have on the reader?</p>
+    </section>
+
+    <!-- STEP 2 -->
+    <section>
+      <h2><span class="step-num">Step 2</span> Structure Your Paragraphs (P-E-E-I)</h2>
+      <p>Organise your 350–400 words into <strong>at least 3 clear paragraphs</strong>. Every analytical paragraph should follow this blueprint:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Element</th>
+            <th style="width: 38%;">What to Do</th>
+            <th style="width: 38%;">Sentence Starters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Main Point</strong><br><small>(Topic Sentence)</small></td>
+            <td>State the main theme or idea of the paragraph clearly.</td>
+            <td><em>"The poem is mainly about..."</em><br><em>"In the second verse, the poet clearly explores..."</em></td>
+          </tr>
+          <tr>
+            <td><strong>2. Evidence</strong><br><small>(Quotation)</small></td>
+            <td>Quote specific words, phrases, or lines from the poem.</td>
+            <td><em>"For example, the poet writes in the third line..."</em><br><em>"This is evident in the phrase '...'."</em></td>
+          </tr>
+          <tr>
+            <td><strong>3. Explanation</strong><br><small>(Language Analysis)</small></td>
+            <td>Explain how the words, simile, imagery, or repetition work.</td>
+            <td><em>"The use of the simile '...' shows that..."</em><br><em>"This imagery creates a vivid sense of..."</em></td>
+          </tr>
+          <tr>
+            <td><strong>4. Interpretation</strong><br><small>(Deeper Meaning)</small></td>
+            <td>Explore possible meanings and share your personal response (avoid wild guesses—base it on the text).</td>
+            <td><em>"This suggests/implies that..."</em><br><em>"It might also mean that..."</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- STEP 3 -->
+    <section>
+      <h2><span class="step-num">Step 3</span> Stage 9 Language Toolkit</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Sentence Adverbs</h3>
+          <p>Use adverbs to qualify your opinion or emphasise key points:</p>
+          <div class="pill-list">
+            <span class="pill">mainly</span>
+            <span class="pill">obviously</span>
+            <span class="pill">particularly</span>
+            <span class="pill">especially</span>
+            <span class="pill">evidently</span>
+            <span class="pill">apparently</span>
+            <span class="pill">actually</span>
+            <span class="pill">briefly</span>
+            <span class="pill">consequently</span>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>2. Reporting Verbs</h3>
+          <p>Avoid repeating <em>"the poet says"</em>. Vary your verbs:</p>
+          <div class="pill-list">
+            <span class="pill">suggests</span>
+            <span class="pill">reveals</span>
+            <span class="pill">implies</span>
+            <span class="pill">explains</span>
+            <span class="pill">claims</span>
+            <span class="pill">insists</span>
+            <span class="pill">discusses</span>
+            <span class="pill">evokes</span>
+            <span class="pill">wonders</span>
+            <span class="pill">tells us</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-accent" style="margin-top: 14px;">
+        <h3>3. Punctuating Quotations Accurately</h3>
+        <ul>
+          <li>
+            <strong>Single words &amp; short phrases:</strong> Use <strong>single quotation marks</strong>. Put full stops or commas <strong>outside</strong> the quotes.
+            <div class="quote-example">The poet uses a simile to say the words hit her like <strong>'pots and pans'.</strong></div>
+          </li>
+          <li>
+            <strong>Complete sentences:</strong> Put full stops or commas <strong>inside</strong> the quotation marks.
+            <div class="quote-example">The poet begins by stating, <strong>'Today the world is a little more my own.'</strong></div>
+          </li>
+          <li>
+            <strong>An entire line or multiple lines:</strong> Place on a separate line, <strong>indented</strong>, with <strong>no quotation marks</strong>.
+            <div class="quote-example">
+              <span class="indent-quote">The words are muffled now, the laughing<br>Faces only a blur.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p style="margin-top: 12px;"><strong>Useful Poetic Terms to Include:</strong> <em>line, verse / stanza, imagery, simile, metaphor, repetition, contrast, tone, theme, subject matter.</em></p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section>
+      <h2><span class="step-num">Step 4</span> Check Before Submitting</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Writer's Checklist</h3>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>My commentary is <strong>350–400 words</strong> and at least <strong>3 paragraphs</strong>.</span></li>
+            <li><input type="checkbox"><span>I explained the <strong>main theme / subject matter</strong> of the poem.</span></li>
+            <li><input type="checkbox"><span>Each paragraph begins with a clear <strong>topic sentence</strong>.</span></li>
+            <li><input type="checkbox"><span>I explored <strong>different interpretations</strong> using verbs like <em>suggests</em> or <em>implies</em>.</span></li>
+            <li><input type="checkbox"><span>I supported my views with <strong>words, phrases, and lines</strong> from the poem.</span></li>
+            <li><input type="checkbox"><span>I used accurate <strong>poetic terms</strong> and showed <strong>personal engagement</strong>.</span></li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Editor's Checklist</h3>
+          <ul class="checklist">
+            <li><input type="checkbox"><span>My ideas are clearly organised into logical <strong>paragraphs</strong>.</span></li>
+            <li><input type="checkbox"><span>My <strong>spelling</strong> and <strong>capital letters</strong> (especially poem titles and names) are accurate.</span></li>
+            <li><input type="checkbox"><span>My <strong>quotation marks</strong> and punctuation follow the three quotation rules.</span></li>
+            <li><input type="checkbox"><span>My grammar is accurate, including <strong>sentence adverbs</strong> and varied <strong>reporting verbs</strong>.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
