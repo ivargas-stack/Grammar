@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Writing & Grammar — 40-Item Midterm Practice Presentation</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-nav:hover:not(:disabled) { background: #475569; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-toggle {
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+    .btn-toggle.active {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .slide-strip {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.6rem 1.5rem;
+      background: rgba(15, 23, 42, 0.65);
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pill {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-top {
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      color: #fff;
+      padding: 1.4rem 2rem;
+    }
+
+    .slide-top .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      margin-bottom: 0.35rem;
+    }
+
+    .slide-top h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+
+    .slide-body {
+      padding: 1.75rem 2rem 2.25rem;
+    }
+
+    .direction-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      color: #0c4a6e;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.35rem;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      background: #fff;
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.45;
+    }
+
+    .q-num {
+      color: var(--accent-dark);
+      margin-right: 0.35rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-left: 1.2rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 0.5rem 1.25rem;
+      align-items: center;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+      font-size: 0.93rem;
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 120px;
+      border-bottom: 1.5px solid #64748b;
+      margin: 0 4px;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--success-soft);
+      border-left: 3px solid var(--success);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #14532d;
+    }
+
+    body.show-answers .answer-box {
+      display: block;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .stat-card h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-card p {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .task-overview {
+      margin-top: 1.5rem;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .task-overview th, .task-overview td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+    }
+
+    .task-overview th {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    @media print {
+      header, .slide-strip, .controls { display: none !important; }
+      body { background: #fff; }
+      .slide { display: block !important; box-shadow: none; page-break-after: always; }
+      .answer-box { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Grade 8 Writing &amp; Grammar</span>
+      <span class="badge">40-Item Practice Deck</span>
+    </div>
+    <div class="controls">
+      <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">← Prev</button>
+      <span id="slideCounter" style="font-size:0.85rem; padding:0 0.4rem;">1 / 10</span>
+      <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+      <button class="btn-toggle" id="ansBtn" onclick="toggleAnswers()">Show Answers &amp; Key</button>
+      <button class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <nav class="slide-strip" id="pillStrip"></nav>
+
+  <main>
+    <!-- SLIDE 0: TITLE & BLUEPRINT -->
+    <section class="slide active" data-title="Overview">
+      <div class="slide-top">
+        <div class="meta">Cambridge Stage 9 / Learner’s Book 9 • Midterm Preparation</div>
+        <h1>Midterm Writing &amp; Grammar Practice Presentation</h1>
+      </div>
+      <div class="slide-body">
+        <p style="color:#334155; line-height:1.6;">
+          This interactive presentation contains <strong>40 original practice items</strong> (5 items per task across 8 tasks) mirroring the exact formats and grammar/vocabulary concepts of your Grade 8 midterm examination without repeating exam items. Use <strong>Show Answers &amp; Key</strong> during review to display answers and Cambridge-aligned explanations.
+        </p>
+
+        <div class="hero-grid">
+          <div class="stat-card"><h3>Total Practice Items</h3><p>40 Questions</p></div>
+          <div class="stat-card"><h3>Task Structure</h3><p>8 Tasks × 5 Items</p></div>
+          <div class="stat-card"><h3>Target Level</h3><p>Grade 8 (Stage 9)</p></div>
+        </div>
+
+        <table class="task-overview">
+          <thead>
+            <tr>
+              <th>Slide</th>
+              <th>Task</th>
+              <th>Items</th>
+              <th>Core Concept (Learner’s Book 9 Focus)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Slide 2</td><td>Task I. Connectives</td><td>Q1–Q5</td><td>Cohesion: cause/effect, contrast, and addition</td></tr>
+            <tr><td>Slide 3</td><td>Task II. Suggestions</td><td>Q6–Q10</td><td>Persuasive/functional suggestion structures in context</td></tr>
+            <tr><td>Slide 4</td><td>Task III. Prepositions</td><td>Q11–Q15</td><td>Dependent prepositions after verbs &amp; adjectives</td></tr>
+            <tr><td>Slide 5</td><td>Task IV. Verb Forms</td><td>Q16–Q20</td><td>Conditional sentences (Zero, First, Second, Third)</td></tr>
+            <tr><td>Slide 6</td><td>Task V. Adverbs</td><td>Q21–Q25</td><td>Forming adverbs from adjectives (spelling &amp; modification)</td></tr>
+            <tr><td>Slide 7</td><td>Task VI. Word Order</td><td>Q26–Q30</td><td>Exclamatory sentences (<em>What (a/an)</em> &amp; <em>How</em>)</td></tr>
+            <tr><td>Slide 8</td><td>Task VII. Collocations</td><td>Q31–Q35</td><td>Environmental verb/noun collocations in sentences</td></tr>
+            <tr><td>Slide 9</td><td>Task VIII. Reporting Verbs</td><td>Q36–Q40</td><td>Formal reported speech with accurate reporting verbs</td></tr>
+            <tr><td>Slide 10</td><td>Quick Answer Summary</td><td>Q1–Q40</td><td>Consolidated reference key for rapid classroom checking</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: TASK I CONNECTIVES (Q1-Q5) -->
+    <section class="slide" data-title="Task I: Connectives">
+      <div class="slide-top">
+        <div class="meta">Task I • Items 1–5</div>
+        <h1>Connectives</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Complete each sentence with the most appropriate connective from the box below.
+        </div>
+        <div class="word-bank">
+          <span class="word-chip">so</span>
+          <span class="word-chip">because</span>
+          <span class="word-chip">however</span>
+          <span class="word-chip">in addition</span>
+          <span class="word-chip">although</span>
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">1.</span> The rehearsal was cancelled due to heavy rain, <span class="blank-line"></span> we practiced our lines in the library instead.</div>
+            <div class="answer-box"><strong>Answer:</strong> so — Expresses a clear result/consequence following a reason.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">2.</span> Many students enjoy the new school podcast <span class="blank-line"></span> the hosts share practical study tips.</div>
+            <div class="answer-box"><strong>Answer:</strong> because — Introduces the reason/cause for why students enjoy it.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">3.</span> The local museum is small; <span class="blank-line"></span>, its collection of ancient maps is remarkable.</div>
+            <div class="answer-box"><strong>Answer:</strong> however — Signals contrast between the small size and remarkable collection.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">4.</span> The festival features live traditional music; <span class="blank-line"></span>, visitors can sample regional street food.</div>
+            <div class="answer-box"><strong>Answer:</strong> in addition — Adds another supporting detail/feature to the sentence.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">5.</span> <span class="blank-line"></span> the trail was steep and muddy, the hikers reached the summit before sunset.</div>
+            <div class="answer-box"><strong>Answer:</strong> Although — Concession connective introducing a contrasting condition before the main clause.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TASK II SUGGESTIONS (Q6-Q10) -->
+    <section class="slide" data-title="Task II: Suggestions">
+      <div class="slide-top">
+        <div class="meta">Task II • Items 6–10</div>
+        <h1>Suggestions</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Choose the letter of the most appropriate suggestion for each situation.
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">6.</span> Your partner is struggling to organize notes before a history test. What should you suggest?</div>
+            <div class="options">
+              <span>a) Why don’t we make a timeline together and highlight the key dates?</span>
+              <span>b) Let’s ignore the topic and hope it isn’t on the test.</span>
+              <span>c) How about you throw away your textbook?</span>
+            </div>
+            <div class="answer-box"><strong>Answer: a</strong> — Constructive, collaborative suggestion using <em>Why don’t we + base verb</em>.</div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">7.</span> It starts pouring with rain while you are walking home without an umbrella. What should you suggest?</div>
+            <div class="options">
+              <span>a) Let’s stand in the middle of the open field.</span>
+              <span>b) Why don’t we shelter under the shop awning until the downpour eases?</span>
+              <span>c) How about we leave our bags behind in the mud?</span>
+            </div>
+            <div class="answer-box"><strong>Answer: b</strong> — Practical, safe suggestion suited to sudden heavy rain.</div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">8.</span> Your group has finished drafting a school play early and has twenty minutes left. What should you suggest?</div>
+            <div class="options">
+              <span>a) Let’s read the scene aloud and check the stage directions.</span>
+              <span>b) Why don’t we delete the entire script?</span>
+              <span>c) How about you refuse to rehearse your lines?</span>
+            </div>
+            <div class="answer-box"><strong>Answer: a</strong> — Productive use of remaining time using <em>Let’s + base verb</em>.</div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">9.</span> A classmate wants to improve their vocabulary for writing book reviews. What should you suggest?</div>
+            <div class="options">
+              <span>a) Why don’t you never read anything new?</span>
+              <span>b) How about keeping a word bank of strong adjectives and verbs?</span>
+              <span>c) Let’s skip writing any review at all.</span>
+            </div>
+            <div class="answer-box"><strong>Answer: b</strong> — Helpful advice using <em>How about + -ing form</em>.</div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">10.</span> You and your friends want to plan a weekend charity clean-up in the park. What should you suggest?</div>
+            <div class="options">
+              <span>a) Why don’t we invite our class to bring gloves and recycling bags?</span>
+              <span>b) Let’s leave more litter on the benches.</span>
+              <span>c) How about we cancel the weekend completely?</span>
+            </div>
+            <div class="answer-box"><strong>Answer: a</strong> — Clear, positive group suggestion aligned with civic action.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: TASK III PREPOSITIONS (Q11-Q15) -->
+    <section class="slide" data-title="Task III: Prepositions">
+      <div class="slide-top">
+        <div class="meta">Task III • Items 11–15</div>
+        <h1>Prepositions</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Match each sentence in Column A with the correct preposition in Column B.
+        </div>
+        <div class="match-grid">
+          <div><strong>Column A</strong></div>
+          <div><strong>Column B</strong></div>
+          <div>11. The coach congratulated the team <span class="blank-line"></span> their effort.</div>
+          <div>a) about</div>
+          <div>12. Sam is keen <span class="blank-line"></span> wildlife photography.</div>
+          <div>b) on</div>
+          <div>13. They complained <span class="blank-line"></span> the noisy air conditioning.</div>
+          <div>c) for</div>
+          <div>14. This handmade journal belongs <span class="blank-line"></span> my older sister.</div>
+          <div>d) to</div>
+          <div>15. We should care <span class="blank-line"></span> local habitats and wetlands.</div>
+          <div>e) with</div>
+        </div>
+        <div class="answer-box">
+          <strong>Answers:</strong> 11 → <strong>b</strong> (<em>congratulate on</em>); 12 → <strong>b</strong> (<em>keen on</em>); 13 → <strong>a</strong> (<em>complain about</em>); 14 → <strong>d</strong> (<em>belong to</em>); 15 → <strong>c</strong> (<em>care for</em>).
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: TASK IV VERB FORMS / CONDITIONALS (Q16-Q20) -->
+    <section class="slide" data-title="Task IV: Verb Forms">
+      <div class="slide-top">
+        <div class="meta">Task IV • Items 16–20</div>
+        <h1>Verb Forms (Conditionals)</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Complete each conditional sentence with the correct form of the verb in parentheses.
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">16.</span> If you <span class="blank-line"></span> (<strong>not/pack</strong>) a charger, your phone battery will run out before noon.</div>
+            <div class="answer-box"><strong>Answer:</strong> don’t pack — First conditional (<em>If + present simple, will + base verb</em>) for a real future possibility.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">17.</span> If he <span class="blank-line"></span> (<strong>listen</strong>) more carefully to the guide, he wouldn’t have missed the turn.</div>
+            <div class="answer-box"><strong>Answer:</strong> had listened — Third conditional (<em>If + past perfect, would have + past participle</em>) for an unreal past situation.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">18.</span> If I <span class="blank-line"></span> (<strong>have</strong>) a boat, I would sail across the bay every weekend.</div>
+            <div class="answer-box"><strong>Answer:</strong> had — Second conditional (<em>If + past simple, would + base verb</em>) for an imaginary/hypothetical present situation.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">19.</span> When water <span class="blank-line"></span> (<strong>freeze</strong>) at 0°C, it expands.</div>
+            <div class="answer-box"><strong>Answer:</strong> freezes — Zero conditional (<em>If/When + present simple, present simple</em>) for a general scientific truth.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">20.</span> If they <span class="blank-line"></span> (<strong>not/leave</strong>) early this morning, they would have been stuck in traffic.</div>
+            <div class="answer-box"><strong>Answer:</strong> hadn’t left — Third conditional negative past perfect (<em>had not left</em>).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: TASK V ADVERBS (Q21-Q25) -->
+    <section class="slide" data-title="Task V: Adverbs">
+      <div class="slide-top">
+        <div class="meta">Task V • Items 21–25</div>
+        <h1>Adverbs</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Form an adverb from the adjective in parentheses and complete the sentence.
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">21.</span> The choir sang <span class="blank-line"></span> (<strong>clear</strong>) during the winter concert.</div>
+            <div class="answer-box"><strong>Answer:</strong> clearly — Regular adjective + <em>-ly</em> modifying the verb <em>sang</em>.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">22.</span> The cyclist rode <span class="blank-line"></span> (<strong>fast</strong>) than anyone else on the downhill stretch.</div>
+            <div class="answer-box"><strong>Answer:</strong> faster — Comparative adverb form of <em>fast</em> (<em>fast</em> does not take <em>-ly</em>).</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">23.</span> The mountain path became <span class="blank-line"></span> (<strong>steep</strong>) near the upper ridge.</div>
+            <div class="answer-box"><strong>Answer:</strong> steep (or <em>steeper</em> as comparative adjective; note: if adverbial modifier is tested, <em>steeply</em> is the adverb form, though <em>became</em> takes a predicate adjective in standard English—highlight that distinction in class!).</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">24.</span> The news of the scholarship was <span class="blank-line"></span> (<strong>surprising</strong>) exciting for the whole family.</div>
+            <div class="answer-box"><strong>Answer:</strong> surprisingly — Adverb modifying the adjective <em>exciting</em>.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">25.</span> She spoke <span class="blank-line"></span> (<strong>polite</strong>) to the guest speaker after the assembly.</div>
+            <div class="answer-box"><strong>Answer:</strong> politely — Adverb modifying how she spoke.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TASK VI WORD ORDER / EXCLAMATIONS (Q26-Q30) -->
+    <section class="slide" data-title="Task VI: Word Order">
+      <div class="slide-top">
+        <div class="meta">Task VI • Items 26–30</div>
+        <h1>Word Order (Exclamatory Sentences)</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Rewrite each sentence as an exclamatory sentence using correct word order and an exclamation mark (<strong>!</strong>).
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">26.</span> That was a thrilling match to watch.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> What a thrilling match that was to watch!</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">27.</span> The sunset over the harbor is stunning.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> How stunning the sunset over the harbor is!</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">28.</span> They gave such inspiring speeches.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> What inspiring speeches they gave! (No indefinite article before plural <em>speeches</em>.)</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">29.</span> The storm moved across the valley quickly.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> How quickly the storm moved across the valley!</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">30.</span> It is an unusual discovery in the ruins.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> What an unusual discovery that is in the ruins!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: TASK VII COLLOCATIONS (Q31-Q35) -->
+    <section class="slide" data-title="Task VII: Collocations">
+      <div class="slide-top">
+        <div class="meta">Task VII • Items 31–35</div>
+        <h1>Environmental Collocations</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Write a clear, grammatically accurate sentence using the target environmental collocation in each item.
+        </div>
+        <div class="word-bank">
+          <span class="word-chip">reducing waste</span>
+          <span class="word-chip">carbon footprint</span>
+          <span class="word-chip">water contamination</span>
+          <span class="word-chip">renewable energy</span>
+          <span class="word-chip">protect habitats</span>
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">31.</span> Use <strong>reducing waste</strong>: <span class="blank-line" style="min-width:280px;"></span></div>
+            <div class="answer-box"><strong>Sample Answer:</strong> Our school canteen is <em>reducing waste</em> by replacing single-use plastic cups with reusable containers.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">32.</span> Use <strong>carbon footprint</strong>: <span class="blank-line" style="min-width:280px;"></span></div>
+            <div class="answer-box"><strong>Sample Answer:</strong> Riding a bicycle to school helps lower a person’s <em>carbon footprint</em>.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">33.</span> Use <strong>water contamination</strong>: <span class="blank-line" style="min-width:280px;"></span></div>
+            <div class="answer-box"><strong>Sample Answer:</strong> Improper chemical disposal can cause serious <em>water contamination</em> in nearby rivers.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">34.</span> Use <strong>renewable energy</strong>: <span class="blank-line" style="min-width:280px;"></span></div>
+            <div class="answer-box"><strong>Sample Answer:</strong> Solar panels allow households to generate clean, <em>renewable energy</em>.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">35.</span> Use <strong>protect habitats</strong>: <span class="blank-line" style="min-width:280px;"></span></div>
+            <div class="answer-box"><strong>Sample Answer:</strong> Nature reserves help <em>protect habitats</em> for endangered birds and plants.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TASK VIII REPORTING VERBS (Q36-Q40) -->
+    <section class="slide" data-title="Task VIII: Reporting Verbs">
+      <div class="slide-top">
+        <div class="meta">Task VIII • Items 36–40</div>
+        <h1>Reporting Verbs &amp; Reported Speech</h1>
+      </div>
+      <div class="slide-body">
+        <div class="direction-box">
+          <strong>Direction:</strong> Rewrite each direct quotation into formal reported speech using a suitable reporting verb from the box (do not use <em>said</em>).
+        </div>
+        <div class="word-bank">
+          <span class="word-chip">explained</span>
+          <span class="word-chip">suggested</span>
+          <span class="word-chip">warned</span>
+          <span class="word-chip">advised</span>
+          <span class="word-chip">announced</span>
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">36.</span> “The science fair will begin at 9:00 a.m. tomorrow,” said Ms. Patel.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> Ms. Patel <em>announced</em> that the science fair would begin at 9:00 a.m. the following day.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">37.</span> “Don’t drink untreated water from the stream,” said the ranger.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> The ranger <em>warned</em> them not to drink untreated water from the stream.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">38.</span> “Why don’t we plant native trees along the school fence?” said Leo.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> Leo <em>suggested</em> planting native trees along the school fence (or <em>suggested that they plant...</em>).</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">39.</span> “Mangroves protect coastlines because their roots trap sediment,” said the marine biologist.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> The marine biologist <em>explained</em> that mangroves protected coastlines because their roots trapped sediment.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-prompt"><span class="q-num">40.</span> “You should back up your project files every evening,” said Mr. Tan.<br /><span class="blank-line" style="min-width:340px;"></span></div>
+            <div class="answer-box"><strong>Answer:</strong> Mr. Tan <em>advised</em> the students to back up their project files every evening.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: QUICK ANSWER SUMMARY -->
+    <section class="slide" data-title="Answer Key">
+      <div class="slide-top">
+        <div class="meta">Teacher Reference • All 40 Items</div>
+        <h1>Consolidated Answer Key</h1>
+      </div>
+      <div class="slide-body">
+        <table class="task-overview">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Items</th>
+              <th>Answers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>I. Connectives</td><td>1–5</td><td><strong>1.</strong> so &nbsp;|&nbsp; <strong>2.</strong> because &nbsp;|&nbsp; <strong>3.</strong> however &nbsp;|&nbsp; <strong>4.</strong> in addition &nbsp;|&nbsp; <strong>5.</strong> Although</td></tr>
+            <tr><td>II. Suggestions</td><td>6–10</td><td><strong>6.</strong> a &nbsp;|&nbsp; <strong>7.</strong> b &nbsp;|&nbsp; <strong>8.</strong> a &nbsp;|&nbsp; <strong>9.</strong> b &nbsp;|&nbsp; <strong>10.</strong> a</td></tr>
+            <tr><td>III. Prepositions</td><td>11–15</td><td><strong>11.</strong> b &nbsp;|&nbsp; <strong>12.</strong> b &nbsp;|&nbsp; <strong>13.</strong> a &nbsp;|&nbsp; <strong>14.</strong> d &nbsp;|&nbsp; <strong>15.</strong> c</td></tr>
+            <tr><td>IV. Verb Forms</td><td>16–20</td><td><strong>16.</strong> don’t pack &nbsp;|&nbsp; <strong>17.</strong> had listened &nbsp;|&nbsp; <strong>18.</strong> had &nbsp;|&nbsp; <strong>19.</strong> freezes &nbsp;|&nbsp; <strong>20.</strong> hadn’t left</td></tr>
+            <tr><td>V. Adverbs</td><td>21–25</td><td><strong>21.</strong> clearly &nbsp;|&nbsp; <strong>22.</strong> faster &nbsp;|&nbsp; <strong>23.</strong> steeply (adverb form) &nbsp;|&nbsp; <strong>24.</strong> surprisingly &nbsp;|&nbsp; <strong>25.</strong> politely</td></tr>
+            <tr><td>VI. Word Order</td><td>26–30</td><td><strong>26.</strong> What a thrilling match that was to watch! &nbsp;|&nbsp; <strong>27.</strong> How stunning the sunset over the harbor is! &nbsp;|&nbsp; <strong>28.</strong> What inspiring speeches they gave! &nbsp;|&nbsp; <strong>29.</strong> How quickly the storm moved across the valley! &nbsp;|&nbsp; <strong>30.</strong> What an unusual discovery that is in the ruins!</td></tr>
+            <tr><td>VII. Collocations</td><td>31–35</td><td>Accurate sentence containing: <strong>31.</strong> reducing waste &nbsp;|&nbsp; <strong>32.</strong> carbon footprint &nbsp;|&nbsp; <strong>33.</strong> water contamination &nbsp;|&nbsp; <strong>34.</strong> renewable energy &nbsp;|&nbsp; <strong>35.</strong> protect habitats</td></tr>
+            <tr><td>VIII. Reporting Verbs</td><td>36–40</td><td><strong>36.</strong> announced &nbsp;|&nbsp; <strong>37.</strong> warned &nbsp;|&nbsp; <strong>38.</strong> suggested &nbsp;|&nbsp; <strong>39.</strong> explained &nbsp;|&nbsp; <strong>40.</strong> advised</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pillStrip = document.getElementById('pillStrip');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const ansBtn = document.getElementById('ansBtn');
+    let current = 0;
+
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'pill' + (idx === 0 ? ' active' : '');
+      btn.textContent = `${idx + 1}. ${s.dataset.title}`;
+      btn.onclick = () => goToSlide(idx);
+      pillStrip.appendChild(btn);
+    });
+
+    function goToSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      Array.from(pillStrip.children).forEach((p, i) => p.classList.toggle('active', i === current));
+      slideCounter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function changeSlide(delta) {
+      goToSlide(current + delta);
+    }
+
+    function toggleAnswers() {
+      const active = document.body.classList.toggle('show-answers');
+      ansBtn.classList.toggle('active', active);
+      ansBtn.textContent = active ? 'Hide Answers & Key' : 'Show Answers & Key';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    goToSlide(0);
+  </script>
+</body>
+</html>
