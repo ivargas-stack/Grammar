@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 7 Grammar Midterm Practice Test (40 Items)</title>
+  <style>
+    :root {
+      --navy: #162b4d;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: var(--slate-800);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .deck-wrapper {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 680px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 5px;
+      background: var(--slate-200);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    /* Slide Area */
+    .slide-container {
+      flex: 1;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 14px;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .directions {
+      color: var(--slate-600);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    /* Title Slide Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .stat-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      margin-top: 4px;
+    }
+
+    /* Reading Passages & Word Banks */
+    .passage-box {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 20px;
+      line-height: 1.65;
+      font-size: 1.02rem;
+      color: var(--slate-800);
+    }
+
+    .word-bank {
+      background: var(--amber-light);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+
+    .word-bank strong {
+      color: #92400e;
+      margin-right: 8px;
+    }
+
+    .word-chip {
+      display: inline-block;
+      background: var(--white);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin: 2px 4px;
+      font-size: 0.9rem;
+    }
+
+    /* Question Cards & Lists */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .q-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .q-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .q-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 12px 16px;
+      line-height: 1.5;
+      font-size: 0.98rem;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--blue);
+      margin-right: 6px;
+    }
+
+    .options-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+      padding-left: 22px;
+      font-size: 0.94rem;
+      color: var(--slate-800);
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 1.5px dashed var(--slate-600);
+      margin: 0 4px;
+    }
+
+    /* Answer Key Drawer */
+    .key-toggle-wrap {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-key {
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-key:hover {
+      background: #0f766e;
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--teal-light);
+      border: 1px solid #5eead4;
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: #115e59;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .answer-panel.visible {
+      display: block;
+    }
+
+    /* Footer Controls */
+    .footer-nav {
+      background: var(--slate-100);
+      border-top: 1px solid var(--slate-200);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-weight: 600;
+      color: var(--slate-600);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .slide-container {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-wrapper">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <span>Grade 7 Writing &amp; Grammar</span>
+        <span class="badge">40-Item Midterm Practice</span>
+      </div>
+      <div class="nav-pills" id="navPills">
+        <button class="pill-btn active" data-slide="0">Overview</button>
+        <button class="pill-btn" data-slide="1">Part 1 (Q1–8)</button>
+        <button class="pill-btn" data-slide="2">Part 2 (Q9–16)</button>
+        <button class="pill-btn" data-slide="3">Part 3 (Q17–24)</button>
+        <button class="pill-btn" data-slide="4">Part 4 (Q25–30)</button>
+        <button class="pill-btn" data-slide="5">Part 5 (Q31–35)</button>
+        <button class="pill-btn" data-slide="6">Part 6 (Q36–40)</button>
+        <button class="pill-btn" data-slide="7">Full Key</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Slides -->
+    <div class="slide-container">
+      <!-- Slide 0: Title & Overview -->
+      <section class="slide active" data-index="0">
+        <div class="slide-header">
+          <div class="kicker">Cambridge Lower Secondary • Grade 7 Practice</div>
+          <h1>Midterm Examination Practice Test</h1>
+          <p class="directions">
+            Practice all six midterm task types with brand-new passages and sentences. Use the navigation buttons below or press <strong>Left / Right Arrow</strong> keys to move between sections.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="stat-card">
+            <div class="stat-num">40 Items</div>
+            <div class="stat-label">Structured across 6 practice sections</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Adjectives</div>
+            <div class="stat-label">Extreme adjectives &amp; compound adjectives (Q1–16)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Conjunctions</div>
+            <div class="stat-label">Addition vs. purpose conjunctions (Q17–30)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Tense &amp; Prep</div>
+            <div class="stat-label">Present perfect &amp; verb/adjective + preposition (Q31–40)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 1: Part 1 (Items 1-8) -->
+      <section class="slide" data-index="1">
+        <div class="slide-header">
+          <div class="kicker">Part 1 • Items 1–8</div>
+          <h2>Spotting Extreme &amp; Compound Adjectives</h2>
+          <p class="directions">
+            Read the passage carefully. Identify <strong>four (4) Extreme Adjectives</strong> (Items 1–4) and <strong>four (4) Compound Adjectives</strong> (Items 5–8).
+          </p>
+        </div>
+
+        <div class="passage-box">
+          At sunrise, hikers stood before a colossal canyon with glowing red cliffs and a spotless sky. Guides led the tired group along a narrow, winding trail that crossed a deep, fast-flowing river. Along the route, travellers spotted ancient carvings etched onto sun-baked boulders. By noon, everyone reached a tiny, brightly-lit mountain lodge where a steaming bowl of soup awaited.
+        </div>
+
+        <div class="two-col">
+          <div class="q-card">
+            <strong>Extreme Adjectives (Items 1–4)</strong>
+            <ul class="q-list" style="margin-top: 10px;">
+              <li><span class="q-num">1.</span> Extreme adjective: <span class="blank-line"></span></li>
+              <li><span class="q-num">2.</span> Extreme adjective: <span class="blank-line"></span></li>
+              <li><span class="q-num">3.</span> Extreme adjective: <span class="blank-line"></span></li>
+              <li><span class="q-num">4.</span> Extreme adjective: <span class="blank-line"></span></li>
+            </ul>
+          </div>
+          <div class="q-card">
+            <strong>Compound Adjectives (Items 5–8)</strong>
+            <ul class="q-list" style="margin-top: 10px;">
+              <li><span class="q-num">5.</span> Compound adjective: <span class="blank-line"></span></li>
+              <li><span class="q-num">6.</span> Compound adjective: <span class="blank-line"></span></li>
+              <li><span class="q-num">7.</span> Compound adjective: <span class="blank-line"></span></li>
+              <li><span class="q-num">8.</span> Compound adjective: <span class="blank-line"></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="key-toggle-wrap">
+          <button class="btn-key" onclick="toggleAnswer(this)">Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-panel">
+          <strong>Part 1 Answers:</strong><br />
+          <strong>Extreme Adjectives (1–4):</strong> colossal (very big), spotless (completely clean), ancient (very old), tiny (very small).<br />
+          <strong>Compound Adjectives (5–8):</strong> fast-flowing, sun-baked, brightly-lit (also accepted: tired/winding/narrow/deep are single adjectives; the four hyphenated compound adjectives in the passage are <em>fast-flowing</em>, <em>sun-baked</em>, <em>brightly-lit</em>, or students may note compound modifiers).
+        </div>
+      </section>
+
+      <!-- Slide 2: Part 2 (Items 9-16) -->
+      <section class="slide" data-index="2">
+        <div class="slide-header">
+          <div class="kicker">Part 2 • Items 9–16</div>
+          <h2>Extreme Adjectives from Context</h2>
+          <p class="directions">
+            Read the short passage below. Find the <strong>extreme adjective</strong> inside the passage that matches each "very + adjective" phrase.
+          </p>
+        </div>
+
+        <div class="passage-box">
+          The desert wind howled like a furious storm, whipping grains of sand across the dunes. Exhausted after walking for hours, the explorers were thrilled when they finally spotted an oasis. The water looked crystal clear, though the midday sun felt scorching on their backs. Seeing palm trees swaying overhead gave them a marvellous sense of relief before nightfall turned the air freezing cold.
+        </div>
+
+        <div class="two-col">
+          <ul class="q-list">
+            <li class="q-item"><span class="q-num">9.</span> very angry = <span class="blank-line"></span></li>
+            <li class="q-item"><span class="q-num">10.</span> very tired = <span class="blank-line"></span></li>
+            <li class="q-item"><span class="q-num">11.</span> very happy / excited = <span class="blank-line"></span></li>
+            <li class="q-item"><span class="q-num">12.</span> very hot = <span class="blank-line"></span></li>
+          </ul>
+          <ul class="q-list">
+            <li class="q-item"><span class="q-num">13.</span> very wonderful = <span class="blank-line"></span></li>
+            <li class="q-item"><span class="q-num">14.</span> very cold = <span class="blank-line"></span></li>
+            <li class="q-item"><span class="q-num">15.</span> Which word in the passage means <em>very surprised / amazed</em>? (Bonus check: spot another extreme adjective!) <span class="blank-line"></span></li>
+            <li class="q-item"><span class="q-num">16.</span> Write one extreme adjective of your own for <em>very scared</em>: <span class="blank-line"></span></li>
+          </ul>
+        </div>
+
+        <div class="key-toggle-wrap">
+          <button class="btn-key" onclick="toggleAnswer(this)">Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-panel">
+          <strong>Part 2 Answers:</strong><br />
+          <strong>9.</strong> furious &nbsp;|&nbsp; <strong>10.</strong> exhausted &nbsp;|&nbsp; <strong>11.</strong> thrilled &nbsp;|&nbsp; <strong>12.</strong> scorching<br />
+          <strong>13.</strong> marvellous &nbsp;|&nbsp; <strong>14.</strong> freezing &nbsp;|&nbsp; <strong>15.</strong> (Not in passage—none is "very surprised"; <em>furious, exhausted, thrilled, scorching, marvellous, freezing</em> are the extreme adjectives in the text) &nbsp;|&nbsp; <strong>16.</strong> terrified / petrified
+        </div>
+      </section>
+
+      <!-- Slide 3: Part 3 (Items 17-24) -->
+      <section class="slide" data-index="3">
+        <div class="slide-header">
+          <div class="kicker">Part 3 • Items 17–24</div>
+          <h2>Conjunctions of Addition &amp; Purpose (Multiple Choice)</h2>
+          <p class="directions">
+            Choose the correct conjunction or linking phrase to complete each sentence.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <ul class="q-list">
+            <li class="q-item">
+              <span class="q-num">17.</span> The students arrived early ______ set up the science display.
+              <div class="options-inline"><span>a) so that</span> <span>b) in order to</span> <span>c) as well</span></div>
+            </li>
+            <li class="q-item">
+              <span class="q-num">18.</span> We brought reusable bottles, ______ we packed extra snacks.
+              <div class="options-inline"><span>a) and</span> <span>b) so as to</span> <span>c) in order to</span></div>
+            </li>
+            <li class="q-item">
+              <span class="q-num">19.</span> He spoke clearly ______ everyone in the back row could hear him.
+              <div class="options-inline"><span>a) furthermore</span> <span>b) so that</span> <span>c) to</span></div>
+            </li>
+            <li class="q-item">
+              <span class="q-num">20.</span> The library has quiet study rooms; ______, it offers free digital archives.
+              <div class="options-inline"><span>a) furthermore</span> <span>b) to</span> <span>c) so as to</span></div>
+            </li>
+          </ul>
+          <ul class="q-list">
+            <li class="q-item">
+              <span class="q-num">21.</span> She adjusted the microscope ______ examine the plant cells closely.
+              <div class="options-inline"><span>a) and</span> <span>b) as well</span> <span>c) so as to</span></div>
+            </li>
+            <li class="q-item">
+              <span class="q-num">22.</span> The new bus route saves time, and it is ______ much quieter.
+              <div class="options-inline"><span>a) also</span> <span>b) in order to</span> <span>c) so that</span></div>
+            </li>
+            <li class="q-item">
+              <span class="q-num">23.</span> They labelled every box ______ avoid confusion during the move.
+              <div class="options-inline"><span>a) in addition to</span> <span>b) to</span> <span>c) furthermore</span></div>
+            </li>
+            <li class="q-item">
+              <span class="q-num">24.</span> ______ writing a summary, Leo created a clear timeline of events.
+              <div class="options-inline"><span>a) So that</span> <span>b) In addition to</span> <span>c) So as to</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="key-toggle-wrap">
+          <button class="btn-key" onclick="toggleAnswer(this)">Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-panel">
+          <strong>Part 3 Answers:</strong><br />
+          <strong>17.</strong> b) in order to &nbsp;|&nbsp; <strong>18.</strong> a) and &nbsp;|&nbsp; <strong>19.</strong> b) so that &nbsp;|&nbsp; <strong>20.</strong> a) furthermore<br />
+          <strong>21.</strong> c) so as to &nbsp;|&nbsp; <strong>22.</strong> a) also &nbsp;|&nbsp; <strong>23.</strong> b) to &nbsp;|&nbsp; <strong>24.</strong> b) In addition to
+        </div>
+      </section>
+
+      <!-- Slide 4: Part 4 (Items 25-30) -->
+      <section class="slide" data-index="4">
+        <div class="slide-header">
+          <div class="kicker">Part 4 • Items 25–30</div>
+          <h2>Addition Conjunction or Purpose Conjunction?</h2>
+          <p class="directions">
+            Read each sentence and write whether the conjunction in bold is an <strong>Addition Conjunction</strong> or a <strong>Purpose Conjunction</strong>.
+          </p>
+        </div>
+
+        <ul class="q-list">
+          <li class="q-item"><span class="q-num">25.</span> Maya took detailed notes <strong>so that</strong> she would remember the key facts. → <span class="blank-line"></span></li>
+          <li class="q-item"><span class="q-num">26.</span> The garden club planted sunflowers <strong>and</strong> watered the herb beds. → <span class="blank-line"></span></li>
+          <li class="q-item"><span class="q-num">27.</span> Noah checked the map twice <strong>in order to</strong> find the shortest route. → <span class="blank-line"></span></li>
+          <li class="q-item"><span class="q-num">28.</span> The museum displays ancient coins; <strong>furthermore</strong>, it hosts weekend workshops. → <span class="blank-line"></span></li>
+          <li class="q-item"><span class="q-num">29.</span> We dimmed the lights <strong>so as to</strong> make the projection easier to see. → <span class="blank-line"></span></li>
+          <li class="q-item"><span class="q-num">30.</span> The school newsletter shares student stories <strong>as well</strong> as upcoming dates. → <span class="blank-line"></span></li>
+        </ul>
+
+        <div class="key-toggle-wrap">
+          <button class="btn-key" onclick="toggleAnswer(this)">Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-panel">
+          <strong>Part 4 Answers:</strong><br />
+          <strong>25.</strong> Purpose Conjunction &nbsp;|&nbsp; <strong>26.</strong> Addition Conjunction &nbsp;|&nbsp; <strong>27.</strong> Purpose Conjunction<br />
+          <strong>28.</strong> Addition Conjunction &nbsp;|&nbsp; <strong>29.</strong> Purpose Conjunction &nbsp;|&nbsp; <strong>30.</strong> Addition Conjunction
+        </div>
+      </section>
+
+      <!-- Slide 5: Part 5 (Items 31-35) -->
+      <section class="slide" data-index="5">
+        <div class="slide-header">
+          <div class="kicker">Part 5 • Items 31–35</div>
+          <h2>Present Perfect Tense</h2>
+          <p class="directions">
+            Rewrite each sentence using the <strong>Present Perfect Tense</strong> (<em>have/has + past participle</em>) to show a connection to the present.
+          </p>
+        </div>
+
+        <ul class="q-list">
+          <li class="q-item">
+            <span class="q-num">31.</span> I began learning to play the guitar last summer. I still play it now.<br />
+            → <span class="blank-line" style="min-width: 340px;"></span>
+          </li>
+          <li class="q-item">
+            <span class="q-num">32.</span> Omar moved to Chiang Mai in 2021. He still lives there.<br />
+            → <span class="blank-line" style="min-width: 340px;"></span>
+          </li>
+          <li class="q-item">
+            <span class="q-num">33.</span> We started volunteering at the animal shelter six months ago, and we continue to volunteer.<br />
+            → <span class="blank-line" style="min-width: 340px;"></span>
+          </li>
+          <li class="q-item">
+            <span class="q-num">34.</span> She joined the debate team last year, and she is still a member.<br />
+            → <span class="blank-line" style="min-width: 340px;"></span>
+          </li>
+          <li class="q-item">
+            <span class="q-num">35.</span> They adopted that puppy in March, and they still have him now.<br />
+            → <span class="blank-line" style="min-width: 340px;"></span>
+          </li>
+        </ul>
+
+        <div class="key-toggle-wrap">
+          <button class="btn-key" onclick="toggleAnswer(this)">Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-panel">
+          <strong>Part 5 Model Answers:</strong><br />
+          <strong>31.</strong> I <strong>have played</strong> (or <strong>have been playing</strong>) the guitar since last summer.<br />
+          <strong>32.</strong> Omar <strong>has lived</strong> in Chiang Mai since 2021.<br />
+          <strong>33.</strong> We <strong>have volunteered</strong> at the animal shelter for six months.<br />
+          <strong>34.</strong> She <strong>has been</strong> a member of the debate team since last year.<br />
+          <strong>35.</strong> They <strong>have had</strong> that puppy since March.
+        </div>
+      </section>
+
+      <!-- Slide 6: Part 6 (Items 36-40) -->
+      <section class="slide" data-index="6">
+        <div class="slide-header">
+          <div class="kicker">Part 6 • Items 36–40</div>
+          <h2>Verb / Adjective + Preposition</h2>
+          <p class="directions">
+            Complete each sentence using the correct preposition from the word bank.
+          </p>
+        </div>
+
+        <div class="word-bank">
+          <strong>Word Bank:</strong>
+          <span class="word-chip">in</span>
+          <span class="word-chip">about</span>
+          <span class="word-chip">for</span>
+          <span class="word-chip">of</span>
+          <span class="word-chip">to</span>
+        </div>
+
+        <ul class="q-list">
+          <li class="q-item"><span class="q-num">36.</span> The little boy was scared <span class="blank-line"></span> the loud thunder.</li>
+          <li class="q-item"><span class="q-num">37.</span> Please pay attention <span class="blank-line"></span> the safety instructions before starting.</li>
+          <li class="q-item"><span class="q-num">38.</span> They thanked their coach <span class="blank-line"></span> helping them prepare for the match.</li>
+          <li class="q-item"><span class="q-num">39.</span> Our class argued <span class="blank-line"></span> which book to choose for the reading challenge.</li>
+          <li class="q-item"><span class="q-num">40.</span> Are you involved <span class="blank-line"></span> the school recycling project?</li>
+        </ul>
+
+        <div class="key-toggle-wrap">
+          <button class="btn-key" onclick="toggleAnswer(this)">Show / Hide Answer Key</button>
+        </div>
+        <div class="answer-panel">
+          <strong>Part 6 Answers:</strong><br />
+          <strong>36.</strong> of &nbsp;|&nbsp; <strong>37.</strong> to &nbsp;|&nbsp; <strong>38.</strong> for &nbsp;|&nbsp; <strong>39.</strong> about &nbsp;|&nbsp; <strong>40.</strong> in
+        </div>
+      </section>
+
+      <!-- Slide 7: Complete Answer Key -->
+      <section class="slide" data-index="7">
+        <div class="slide-header">
+          <div class="kicker">Teacher Reference • All 40 Items</div>
+          <h2>Complete Answer Key</h2>
+          <p class="directions">
+            Quick-reference answers for all six sections of the 40-item practice test.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="q-card">
+            <strong>Part 1 (1–8) &amp; Part 2 (9–16)</strong>
+            <p class="directions" style="margin-top: 8px;">
+              <strong>1–4 (Extreme):</strong> colossal, spotless, ancient, tiny<br />
+              <strong>5–8 (Compound):</strong> fast-flowing, sun-baked, brightly-lit (plus any valid compound adjective spotted)<br />
+              <strong>9.</strong> furious &nbsp;|&nbsp; <strong>10.</strong> exhausted &nbsp;|&nbsp; <strong>11.</strong> thrilled<br />
+              <strong>12.</strong> scorching &nbsp;|&nbsp; <strong>13.</strong> marvellous &nbsp;|&nbsp; <strong>14.</strong> freezing<br />
+              <strong>15.</strong> (Spot-check item) &nbsp;|&nbsp; <strong>16.</strong> terrified / petrified
+            </p>
+          </div>
+          <div class="q-card">
+            <strong>Part 3 (17–24) &amp; Part 4 (25–30)</strong>
+            <p class="directions" style="margin-top: 8px;">
+              <strong>17.</strong> b &nbsp;|&nbsp; <strong>18.</strong> a &nbsp;|&nbsp; <strong>19.</strong> b &nbsp;|&nbsp; <strong>20.</strong> a<br />
+              <strong>21.</strong> c &nbsp;|&nbsp; <strong>22.</strong> a &nbsp;|&nbsp; <strong>23.</strong> b &nbsp;|&nbsp; <strong>24.</strong> b<br />
+              <strong>25.</strong> Purpose &nbsp;|&nbsp; <strong>26.</strong> Addition &nbsp;|&nbsp; <strong>27.</strong> Purpose<br />
+              <strong>28.</strong> Addition &nbsp;|&nbsp; <strong>29.</strong> Purpose &nbsp;|&nbsp; <strong>30.</strong> Addition
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top: 16px;">
+          <div class="q-card">
+            <strong>Part 5 (31–35) — Present Perfect</strong>
+            <p class="directions" style="margin-top: 8px;">
+              <strong>31.</strong> I have played (or have been playing) the guitar since last summer.<br />
+              <strong>32.</strong> Omar has lived in Chiang Mai since 2021.<br />
+              <strong>33.</strong> We have volunteered at the animal shelter for six months.<br />
+              <strong>34.</strong> She has been on/a member of the debate team since last year.<br />
+              <strong>35.</strong> They have had that puppy since March.
+            </p>
+          </div>
+          <div class="q-card">
+            <strong>Part 6 (36–40) — Prepositions</strong>
+            <p class="directions" style="margin-top: 8px;">
+              <strong>36.</strong> of<br />
+              <strong>37.</strong> to<br />
+              <strong>38.</strong> for<br />
+              <strong>39.</strong> about<br />
+              <strong>40.</strong> in
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="footer-nav">
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
+      <div class="slide-counter" id="slideCounter">Slide 1 of 8</div>
+      <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const pills = Array.from(document.querySelectorAll(".pill-btn"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("slideCounter");
+    const progressFill = document.getElementById("progressFill");
+    let current = 0;
+
+    function showSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      current = index;
+
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      pills.forEach((p, i) => p.classList.toggle("active", i === current));
+
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      counter.textContent = `Slide ${current + 1} of ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    function changeSlide(step) {
+      showSlide(current + step);
+    }
+
+    function toggleAnswer(btn) {
+      const panel = btn.closest(".slide").querySelector(".answer-panel");
+      if (panel) {
+        panel.classList.toggle("visible");
+      }
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        showSlide(Number(pill.dataset.slide));
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") changeSlide(1);
+      if (e.key === "ArrowLeft") changeSlide(-1);
+    });
+  </script>
+</body>
+</html>
