@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 7 Grammar Practice Test — Midterm Format (20 Items)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #e8eff7;
+      --accent: #0f766e;
+      --accent-light: #e6f4f1;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      padding: 32px 36px;
+      border-top: 6px solid var(--primary);
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 1.7rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .toolbar-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .toolbar-btn:hover {
+      opacity: 0.92;
+    }
+
+    .toolbar-btn.secondary {
+      background: var(--accent);
+    }
+
+    .toolbar-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .task-header {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 28px;
+      margin-bottom: 16px;
+    }
+
+    .task-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .task-header p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+
+    .word-bank {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: #78350f;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    .q-prompt {
+      font-size: 0.98rem;
+      margin: 0 0 8px;
+    }
+
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 10px;
+    }
+
+    .options li {
+      margin-bottom: 4px;
+      padding-left: 6px;
+    }
+
+    .write-line {
+      border-bottom: 1.5px dashed #9ca3af;
+      height: 24px;
+      margin: 8px 0 10px;
+      width: 100%;
+    }
+
+    /* Per-item Answer Key Tab */
+    .key-tab-wrap {
+      margin-top: 8px;
+    }
+
+    .key-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0fdfa;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px 6px 0 0;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .key-tab-btn:hover,
+    .key-tab-btn[aria-expanded="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .key-panel {
+      display: none;
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 6px 6px 6px;
+      padding: 12px 15px;
+      font-size: 0.92rem;
+    }
+
+    .key-panel.open {
+      display: block;
+    }
+
+    .key-panel strong.answer-label {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        padding: 12px;
+        max-width: 100%;
+      }
+      .toolbar,
+      .key-tab-btn {
+        display: none;
+      }
+      .question-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Grade 7 • Writing &amp; Grammar Practice</span>
+      <h1>Midterm Format Practice Test (20 Items)</h1>
+      <p class="subtitle">Matches Tasks I–VI of the midterm exam with new passages and sentences. Click the tab right after each item to view its answer and explanation.</p>
+    </header>
+
+    <div class="meta-grid">
+      <div><strong>Name:</strong> _______________________</div>
+      <div><strong>Grade / Class:</strong> Grade 7 / ____</div>
+      <div><strong>Date:</strong> _________________________</div>
+      <div><strong>Score:</strong> ______ / 20</div>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="toolbar-btn" onclick="setAllKeys(true)">Expand All Answer Tabs</button>
+      <button type="button" class="toolbar-btn outline" onclick="setAllKeys(false)">Collapse All Answer Tabs</button>
+      <button type="button" class="toolbar-btn secondary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <!-- TASK I. ADJECTIVES (Items 1–6) -->
+    <div class="task-header">
+      <h2>TASK I. ADJECTIVES (Items 1–6)</h2>
+      <p><strong>Direction:</strong> Read the paragraph carefully. Spot and identify three (3) <strong>Extreme Adjectives</strong> (Items 1–3) and three (3) <strong>Compound Adjectives</strong> (Items 4–6).</p>
+    </div>
+
+    <div class="passage-box">
+      Last month, our class visited a colossal botanical conservatory filled with exotic plants. Along the shaded pathways, we passed a sparkling, crystal-clear pond and stopped beside a towering, moss-covered wall. At the end of the tour, everyone felt exhausted from walking, yet we agreed that the afternoon had been unforgettable.
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">1.</span> <strong>Extreme Adjective #1:</strong> Write the first extreme adjective from the paragraph.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-1" onclick="toggleKey('key-1', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-1" class="key-panel">
+          <strong class="answer-label">Answer: colossal</strong> (or <em>exhausted</em> / <em>unforgettable</em>, if listed in a different order).<br />
+          <strong>Concept Explanation:</strong> An <strong>extreme adjective</strong> already expresses an intense or absolute degree (<em>colossal</em> = extremely large) and does not normally take <em>very</em>.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">2.</span> <strong>Extreme Adjective #2:</strong> Write a second extreme adjective from the paragraph.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-2" onclick="toggleKey('key-2', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-2" class="key-panel">
+          <strong class="answer-label">Answer: exhausted</strong> (meaning "very tired").<br />
+          <strong>Concept Explanation:</strong> Unlike regular gradable adjectives such as <em>tired</em>, <strong>extreme adjectives</strong> like <em>exhausted</em> capture strong emotion or intensity directly.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">3.</span> <strong>Extreme Adjective #3:</strong> Write a third extreme adjective from the paragraph.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-3" onclick="toggleKey('key-3', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-3" class="key-panel">
+          <strong class="answer-label">Answer: unforgettable</strong>.<br />
+          <strong>Concept Explanation:</strong> <em>Unforgettable</em> expresses an extreme degree of memorability and serves as an effective descriptive adjective in narrative writing.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">4.</span> <strong>Compound Adjective #1:</strong> Write the first compound adjective from the paragraph.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-4" onclick="toggleKey('key-4', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-4" class="key-panel">
+          <strong class="answer-label">Answer: crystal-clear</strong>.<br />
+          <strong>Concept Explanation:</strong> A <strong>compound adjective</strong> joins two or more words (<em>crystal</em> + <em>clear</em>) to modify a noun (<em>pond</em>) as a single descriptive unit.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">5.</span> <strong>Compound Adjective #2:</strong> Write a second compound adjective from the paragraph.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-5" onclick="toggleKey('key-5', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-5" class="key-panel">
+          <strong class="answer-label">Answer: moss-covered</strong>.<br />
+          <strong>Concept Explanation:</strong> <em>Moss-covered</em> combines a noun (<em>moss</em>) and a past participle (<em>covered</em>) with a hyphen to describe the wall concisely.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">6.</span> <strong>Compound Adjective #3:</strong> Identify a third compound adjective in this sentence from the passage: <em>"Students carried packed lunches in water-resistant backpacks."</em></p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-6" onclick="toggleKey('key-6', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-6" class="key-panel">
+          <strong class="answer-label">Answer: water-resistant</strong>.<br />
+          <strong>Concept Explanation:</strong> <em>Water-resistant</em> links two words (<em>water</em> + <em>resistant</em>) into a compound modifier before the noun <em>backpacks</em>.
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK II. EXTREME ADJECTIVES (Items 7–10) -->
+    <div class="task-header">
+      <h2>TASK II. EXTREME ADJECTIVES (Items 7–10)</h2>
+      <p><strong>Direction:</strong> Read the short paragraph that contains the <strong>extreme adjectives</strong> for each regular adjective phrase ("very + adjective") below. Write your answer on the line.</p>
+    </div>
+
+    <div class="passage-box">
+      <strong>During the summer heatwave, the asphalt on the street felt scorching beneath our sneakers. Inside the air-conditioned cafe, everyone was delighted to find a seat by the window. We ordered icy lemonade because we were parched after cycling uphill. Watching the hilarious puppy chase its tail made the whole table laugh.</strong>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">7.</span> very hot =</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-7" onclick="toggleKey('key-7', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-7" class="key-panel">
+          <strong class="answer-label">Answer: scorching</strong>.<br />
+          <strong>Concept Explanation:</strong> <em>Scorching</em> is the extreme adjective for "very hot," conveying intense heat without needing a modifier like <em>very</em>.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">8.</span> very pleased =</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-8" onclick="toggleKey('key-8', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-8" class="key-panel">
+          <strong class="answer-label">Answer: delighted</strong>.<br />
+          <strong>Concept Explanation:</strong> Replacing "very pleased" with <em>delighted</em> gives a stronger, more expressive sense of happiness in the paragraph.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">9.</span> very thirsty =</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-9" onclick="toggleKey('key-9', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-9" class="key-panel">
+          <strong class="answer-label">Answer: parched</strong>.<br />
+          <strong>Concept Explanation:</strong> <em>Parched</em> is an extreme adjective meaning "extremely thirsty" or dried out, adding vividness after cycling uphill.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">10.</span> very funny =</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-10" onclick="toggleKey('key-10', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-10" class="key-panel">
+          <strong class="answer-label">Answer: hilarious</strong>.<br />
+          <strong>Concept Explanation:</strong> <em>Hilarious</em> expresses an extreme degree of humor ("very funny") without requiring <em>very</em>.
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK III. CONJUNCTIONS (Items 11–13) -->
+    <div class="task-header">
+      <h2>TASK III. CONJUNCTIONS (Items 11–13)</h2>
+      <p><strong>Direction:</strong> Choose the correct conjunction to complete each sentence.</p>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">11.</span> The librarian arranged the reference books alphabetically __________ students could find sources quickly.</p>
+      <ul class="options">
+        <li>a) so that</li>
+        <li>b) to</li>
+        <li>c) also</li>
+      </ul>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-11" onclick="toggleKey('key-11', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-11" class="key-panel">
+          <strong class="answer-label">Answer: a) so that</strong>.<br />
+          <strong>Concept Explanation:</strong> <strong>So that</strong> introduces a purpose clause containing a subject and verb (<em>students could find</em>) to explain the goal of the action.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">12.</span> The robotics club built a solar charger, and they __________ designed a weather sensor.</p>
+      <ul class="options">
+        <li>a) in order to</li>
+        <li>b) also</li>
+        <li>c) so as to</li>
+      </ul>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-12" onclick="toggleKey('key-12', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-12" class="key-panel">
+          <strong class="answer-label">Answer: b) also</strong>.<br />
+          <strong>Concept Explanation:</strong> <strong>Also</strong> adds extra information (designing a weather sensor) to what the club already did.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">13.</span> He arrived twenty minutes early __________ set up the projector before the presentation began.</p>
+      <ul class="options">
+        <li>a) furthermore</li>
+        <li>b) and</li>
+        <li>c) in order to</li>
+      </ul>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-13" onclick="toggleKey('key-13', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-13" class="key-panel">
+          <strong class="answer-label">Answer: c) in order to</strong>.<br />
+          <strong>Concept Explanation:</strong> <strong>In order to</strong> is followed by a base verb (<em>set up</em>) to show the purpose for arriving early.
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK IV. ADDITION OR PURPOSE (Items 14–16) -->
+    <div class="task-header">
+      <h2>TASK IV. ADDITION OR PURPOSE (Items 14–16)</h2>
+      <p><strong>Direction:</strong> Read each sentence and write whether the underlined conjunction/phrase is an <strong>addition</strong> conjunction or a <strong>purpose</strong> conjunction.</p>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">14.</span> The chef added fresh basil to the soup, and she <u>also</u> grated parmesan on top.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-14" onclick="toggleKey('key-14', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-14" class="key-panel">
+          <strong class="answer-label">Answer: addition</strong>.<br />
+          <strong>Concept Explanation:</strong> <strong>Also</strong> signals <strong>addition</strong> because it adds a second finishing step to the first action.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">15.</span> Mia checked her map carefully <u>so that</u> she would not miss the museum entrance.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-15" onclick="toggleKey('key-15', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-15" class="key-panel">
+          <strong class="answer-label">Answer: purpose</strong>.<br />
+          <strong>Concept Explanation:</strong> <strong>So that</strong> introduces a <strong>purpose</strong> clause explaining why Mia checked her map carefully.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">16.</span> We took extra notebooks <u>in order to</u> record observations during the field trip.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-16" onclick="toggleKey('key-16', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-16" class="key-panel">
+          <strong class="answer-label">Answer: purpose</strong>.<br />
+          <strong>Concept Explanation:</strong> <strong>In order to</strong> + base verb (<em>record</em>) states the <strong>purpose</strong> for bringing extra notebooks.
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK V. PRESENT PERFECT (Items 17–18) -->
+    <div class="task-header">
+      <h2>TASK V. PRESENT PERFECT (Items 17–18)</h2>
+      <p><strong>Direction:</strong> Rewrite each sentence using the <strong>Present Perfect Tense</strong>.</p>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">17.</span> Omar began swimming at age six, and he still swims competitively today.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-17" onclick="toggleKey('key-17', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-17" class="key-panel">
+          <strong class="answer-label">Answer: Omar has swum competitively since he was six.</strong> (or <em>Omar has been swimming competitively since he was six.</em>)<br />
+          <strong>Concept Explanation:</strong> The <strong>Present Perfect Tense</strong> (<strong>has + past participle</strong>, here <em>swum</em>) connects a past starting point (<em>since he was six</em>) to a continuing situation in the present.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">18.</span> We bought this guitar six months ago, and we still play it every week.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-18" onclick="toggleKey('key-18', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-18" class="key-panel">
+          <strong class="answer-label">Answer: We have had this guitar for six months.</strong> (or <em>We have owned this guitar for six months.</em>)<br />
+          <strong>Concept Explanation:</strong> Plural <em>We</em> takes <strong>have + past participle</strong>, paired with <strong>for</strong> to show the duration (<em>six months</em>) up to the present moment.
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK VI. VERB + PREPOSITION (Items 19–20) -->
+    <div class="task-header">
+      <h2>TASK VI. VERB + PREPOSITION (Items 19–20)</h2>
+      <p><strong>Direction:</strong> Complete each sentence using a preposition from the word bank.</p>
+    </div>
+
+    <div class="word-bank">
+      in &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; about &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; for &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; of &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; to
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">19.</span> The students apologized __________ missing the morning rehearsal.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-19" onclick="toggleKey('key-19', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-19" class="key-panel">
+          <strong class="answer-label">Answer: for</strong>.<br />
+          <strong>Concept Explanation:</strong> The verb pattern <strong>apologize for + noun / -ing verb</strong> (<em>for missing</em>) is used to state the reason for an apology.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-prompt"><span class="q-number">20.</span> Please listen carefully __________ the safety rules before entering the science lab.</p>
+      <div class="write-line"></div>
+      <div class="key-tab-wrap">
+        <button type="button" class="key-tab-btn" aria-expanded="false" aria-controls="key-20" onclick="toggleKey('key-20', this)">
+          <span>&#9656;</span> Answer Key &amp; Explanation
+        </button>
+        <div id="key-20" class="key-panel">
+          <strong class="answer-label">Answer: to</strong>.<br />
+          <strong>Concept Explanation:</strong> The verb <strong>listen</strong> pairs with the preposition <strong>to</strong> (<em>listen to</em>) to indicate what is being heard or attended to.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Grade 7 Writing &amp; Grammar Practice Test • Tasks I–VI Aligned with Midterm Structure
+    </footer>
+  </div>
+
+  <script>
+    function toggleKey(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      const isOpen = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.innerHTML = isOpen
+        ? '<span>&#9662;</span> Hide Answer Key &amp; Explanation'
+        : '<span>&#9656;</span> Answer Key &amp; Explanation';
+    }
+
+    function setAllKeys(open) {
+      document.querySelectorAll('.key-panel').forEach(panel => {
+        panel.classList.toggle('open', open);
+      });
+      document.querySelectorAll('.key-tab-btn').forEach(btn => {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.innerHTML = open
+          ? '<span>&#9662;</span> Hide Answer Key &amp; Explanation'
+          : '<span>&#9656;</span> Answer Key &amp; Explanation';
+      });
+    }
+  </script>
+</body>
+</html>
