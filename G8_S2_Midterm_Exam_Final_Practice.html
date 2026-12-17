@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Grammar — 20-Item Practice Test (Parts 1–5)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 1.75rem 2.25rem;
+    }
+
+    .header .tag {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .header p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.85rem 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+
+    .content {
+      padding: 2rem 2.25rem;
+    }
+
+    .part-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .part-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0369a1;
+      border-bottom: 2px solid #e0f2fe;
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .directions {
+      background: #f8fafc;
+      border-left: 4px solid #0284c7;
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1rem;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .item {
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .item-prompt {
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .q-no {
+      font-weight: 700;
+      color: #0f172a;
+      margin-right: 0.35rem;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 115px;
+      border-bottom: 1.5px solid #475569;
+      margin: 0 0.25rem;
+    }
+
+    .choices {
+      margin-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .match-box {
+      display: grid;
+      grid-template-columns: 1.5fr 0.5fr;
+      gap: 0.5rem 1.25rem;
+      background: #f8fafc;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 2px dashed #cbd5e1;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .explanations-section {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+    }
+
+    .explanations-section h2 {
+      font-size: 1.35rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .explanations-section > p {
+      color: #475569;
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .concept-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .concept-card h3 {
+      font-size: 1.02rem;
+      color: #0369a1;
+      margin-bottom: 0.45rem;
+    }
+
+    .concept-card p {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 0.65rem;
+    }
+
+    .key-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #14532d;
+      background: #f0fdf4;
+      border-left: 3px solid #16a34a;
+      padding: 0.65rem 0.9rem;
+      border-radius: 4px;
+    }
+
+    .key-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .key-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+      }
+      .toolbar {
+        display: none;
+      }
+      .explanations-section {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="tag">Grade 8 • 20-Item Practice Test</div>
+      <h1>Writing &amp; Grammar Practice Test (Parts 1–5)</h1>
+      <p>Aligned with Grade 8 Midterm Concepts &amp; Cambridge Grammar and Writing Skills (Learner’s Book 9)</p>
+    </div>
+
+    <div class="toolbar">
+      <span style="font-size:0.88rem; color:#475569;"><strong>Total Items:</strong> 20 (4 items per part)</span>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn" id="toggleKeyBtn" onclick="toggleExplanations()">Hide Answer Key &amp; Explanations</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- PART 1: CONJUNCTIONS / CONNECTIVES (Items 1-4) -->
+      <section class="part-section">
+        <h2 class="part-title">Part 1: Conjunctions &amp; Connectives (Items 1–4)</h2>
+        <div class="directions">
+          <strong>Direction:</strong> Complete each sentence using a suitable conjunction/connective from the midterm Part 1 set (<em>so</em>, <em>because</em>, <em>although</em>).
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">1.</span> The library was closed for renovations, <span class="blank"></span> we studied at the community center instead.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">2.</span> Sam brought a reusable water bottle <span class="blank"></span> the afternoon heat was intense.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">3.</span> <span class="blank"></span> the bus arrived late, the students still reached the museum on time.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">4.</span> The laptop battery was almost empty, <span class="blank"></span> Leo plugged it in before starting his essay.</div>
+        </div>
+      </section>
+
+      <!-- PART 2: SUGGESTIONS (Items 5-8) -->
+      <section class="part-section">
+        <h2 class="part-title">Part 2: Suggestions in Context (Items 5–8)</h2>
+        <div class="directions">
+          <strong>Direction:</strong> Choose the letter of the most appropriate suggestion for each new situation.
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">5.</span> Your group cannot decide on a topic for a science poster due on Friday. What should you suggest?</div>
+          <div class="choices">
+            <span>a) Why don’t we list three ideas and vote on the most interesting one?</span>
+            <span>b) Let’s wait until Thursday night to think of anything.</span>
+            <span>c) How about you do the entire poster without telling anyone?</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">6.</span> Your friend’s bike tire is flat on the way to the park. What should you suggest?</div>
+          <div class="choices">
+            <span>a) Let’s ride faster so the tire repairs itself.</span>
+            <span>b) Why don’t we walk it to the repair shop down the street?</span>
+            <span>c) How about leaving your bike in the middle of the road?</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">7.</span> Everyone in your study group feels sleepy after forty minutes of reading. What should you suggest?</div>
+          <div class="choices">
+            <span>a) How about taking a ten-minute stretch and drinking some water?</span>
+            <span>b) Let’s read five more chapters without stopping.</span>
+            <span>c) Why don’t we close our books and never open them again?</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">8.</span> Your class wants to raise money for a local animal shelter. What should you suggest?</div>
+          <div class="choices">
+            <span>a) Let’s throw away all the donations we collect.</span>
+            <span>b) Why don’t we organize a second-hand book sale at school?</span>
+            <span>c) How about we keep the money for ourselves?</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 3: PREPOSITIONS (Items 9-12) -->
+      <section class="part-section">
+        <h2 class="part-title">Part 3: Dependent Prepositions (Items 9–12)</h2>
+        <div class="directions">
+          <strong>Direction:</strong> Match each new sentence in Column A with the correct preposition from the midterm set (<strong>for</strong>, <strong>in</strong>, <strong>on</strong>, <strong>to</strong>) in Column B.
+        </div>
+
+        <div class="match-box">
+          <div><strong>Column A</strong></div>
+          <div><strong>Column B</strong></div>
+
+          <div><span class="q-no">9.</span> He apologized <span class="blank"></span> arriving late to the rehearsal.</div>
+          <div>a) for</div>
+
+          <div><span class="q-no">10.</span> Maya is very interested <span class="blank"></span> marine biology.</div>
+          <div>b) in</div>
+
+          <div><span class="q-no">11.</span> Younger teammates often rely <span class="blank"></span> the captain’s experience.</div>
+          <div>c) on</div>
+
+          <div><span class="q-no">12.</span> This classic novel belongs <span class="blank"></span> the school library.</div>
+          <div>d) to</div>
+        </div>
+      </section>
+
+      <!-- PART 4: VERB FORMS / CONDITIONALS WITH EXACT MIDTERM VERBS (Items 13-16) -->
+      <section class="part-section">
+        <h2 class="part-title">Part 4: Verb Forms in Conditionals (Items 13–16)</h2>
+        <div class="directions">
+          <strong>Direction:</strong> Complete each new sentence using the correct conditional form of the verb in parentheses from the midterm set (<em>not/forget</em>, <em>ask</em>, <em>be</em>, <em>eat</em>, <em>not/be</em>, <em>rain</em>, <em>know</em>).
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">13.</span> If you <span class="blank"></span> (<strong>not/forget</strong>) your notebook yesterday, you wouldn’t have missed the homework notes.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">14.</span> If I <span class="blank"></span> (<strong>be</strong>) the team captain, I would schedule extra morning practice.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">15.</span> If he <span class="blank"></span> (<strong>eat</strong>) spicy food right before bed, he gets stomach trouble.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">16.</span> If they <span class="blank"></span> (<strong>ask</strong>) the librarian earlier, they would have found the reference book.</div>
+        </div>
+      </section>
+
+      <!-- PART 5: ADVERBS FROM ADJECTIVES (Items 17-20) -->
+      <section class="part-section">
+        <h2 class="part-title">Part 5: Forming Adverbs from Adjectives (Items 17–20)</h2>
+        <div class="directions">
+          <strong>Direction:</strong> Change each adjective in parentheses into its correct adverb form (using the midterm adjectives: <em>hard</em>, <em>quick</em>, <em>extreme</em>) to complete the sentence.
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">17.</span> The relay runners trained <span class="blank"></span> (<strong>hard</strong>) every morning before the tournament.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">18.</span> The emergency crew responded <span class="blank"></span> (<strong>quick</strong>) when the alarm sounded.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">19.</span> The weather on the mountain peak was <span class="blank"></span> (<strong>extreme</strong>) cold after sunset.</div>
+        </div>
+
+        <div class="item">
+          <div class="item-prompt"><span class="q-no">20.</span> She finished packing her bag <span class="blank"></span> (<strong>quick</strong>) so she wouldn’t miss the train.</div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- EXPLANATIONS OF CONCEPTS & ANSWER KEY AFTER THE TEST -->
+      <section class="explanations-section" id="explanationsSection">
+        <h2>Answer Key &amp; Explanations of Concepts</h2>
+        <p>Review each concept below to connect structural grammar rules with clear sentence construction and Grade 8 writing.</p>
+
+        <div class="concept-card">
+          <h3>Part 1 Concept: Conjunctions &amp; Connectives (Cohesion)</h3>
+          <p>
+            Coordinating conjunctions like <strong>so</strong> link a cause to a result/consequence, subordinating conjunctions like <strong>because</strong> introduce a reason/cause, and concessive conjunctions like <strong>although</strong> introduce a contrasting condition that does not stop the main event from happening.
+          </p>
+          <ul class="key-list">
+            <li><strong>1. so</strong> (shows result after the library was closed)</li>
+            <li><strong>2. because</strong> (gives the reason for bringing water)</li>
+            <li><strong>3. Although</strong> (shows contrast between lateness and arriving on time)</li>
+            <li><strong>4. so</strong> (shows the action taken as a result of low battery)</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h3>Part 2 Concept: Making Suggestions in Context</h3>
+          <p>
+            Effective suggestions match the social situation and use natural grammatical patterns such as <em>Why don’t we + base verb</em>, <em>Let’s + base verb</em>, or <em>How about + -ing verb / noun phrase</em> to propose practical, helpful options.
+          </p>
+          <ul class="key-list">
+            <li><strong>5. a</strong> (collaborative planning suggestion)</li>
+            <li><strong>6. b</strong> (practical solution for a flat tire)</li>
+            <li><strong>7. a</strong> (healthy break suggestion using <em>How about + -ing</em>)</li>
+            <li><strong>8. b</strong> (constructive fundraising idea using <em>Why don’t we + base verb</em>)</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h3>Part 3 Concept: Dependent Prepositions (Verb/Adjective + Preposition)</h3>
+          <p>
+            Certain verbs and adjectives pair idiomatically with specific prepositions. Learning these chunks together prevents prepositional errors in both speaking and writing: <em>apologize for</em> (a reason/action), <em>interested in</em> (a subject/activity), <em>rely on</em> (trust/depend), and <em>belong to</em> (ownership).
+          </p>
+          <ul class="key-list">
+            <li><strong>9. a — for</strong> (<em>apologize for</em>)</li>
+            <li><strong>10. b — in</strong> (<em>interested in</em>)</li>
+            <li><strong>11. c — on</strong> (<em>rely on</em>)</li>
+            <li><strong>12. d — to</strong> (<em>belong to</em>)</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h3>Part 4 Concept: Conditional Verb Forms</h3>
+          <p>
+            Conditional sentences express conditions and outcomes across time frames. <strong>Zero conditional</strong> (<em>If + present simple, present simple</em>) states general truths or habitual reactions; <strong>first conditional</strong> (<em>If + present simple, will + base verb</em>) states real future possibilities; <strong>second conditional</strong> (<em>If + past simple, would + base verb</em>) describes unreal/hypothetical present situations; <strong>third conditional</strong> (<em>If + past perfect, would have + past participle</em>) reflects on unreal past events that cannot be changed.
+          </p>
+          <ul class="key-list">
+            <li><strong>13. hadn’t forgotten</strong> (Third conditional: <em>If + past perfect [had not forgotten], would have + past participle</em>)</li>
+            <li><strong>14. were</strong> (or <strong>was</strong> in informal usage; Second conditional: <em>If + past simple, would + base verb</em>)</li>
+            <li><strong>15. eats</strong> (Zero conditional: <em>If + present simple, present simple</em> for a habitual effect)</li>
+            <li><strong>16. had asked</strong> (Third conditional: <em>If + past perfect, would have + past participle</em>)</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <h3>Part 5 Concept: Forming Adverbs from Adjectives</h3>
+          <p>
+            Adverbs modify verbs, adjectives, or other adverbs by explaining <em>how</em> or <em>to what degree</em> something happens. Many adjectives add <strong>-ly</strong> (<em>quick → quickly</em>), adjectives ending in <strong>-e</strong> often drop the final <em>e</em> before <strong>-ly</strong> (<em>extreme → extremely</em>), and <strong>hard</strong> keeps the same form as an adverb of manner (<em>trained hard</em>), distinct from <em>hardly</em> ("almost not").
+          </p>
+          <ul class="key-list">
+            <li><strong>17. hard</strong> (adverb of manner modifying <em>trained</em>)</li>
+            <li><strong>18. quickly</strong> (adverb modifying <em>responded</em>)</li>
+            <li><strong>19. extremely</strong> (intensifying adverb modifying the adjective <em>cold</em>)</li>
+            <li><strong>20. quickly</strong> (adverb modifying <em>finished packing</em>)</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function toggleExplanations() {
+      const section = document.getElementById("explanationsSection");
+      const btn = document.getElementById("toggleKeyBtn");
+      const isHidden = section.classList.toggle("hidden");
+      btn.textContent = isHidden
+        ? "Show Answer Key & Explanations"
+        : "Hide Answer Key & Explanations";
+    }
+  </script>
+</body>
+</html>
