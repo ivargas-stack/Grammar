@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G8 Semester 2 Midterm Reviewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #2f3e46;
+      background-color: #eef3f0;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: #fafcfb;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(47, 62, 70, 0.08);
+      overflow: hidden;
+      border: 1px solid #d4dfd9;
+      font-size: 16px;
+    }
+
+    header {
+      background: #354f52;
+      color: #f4f7f5;
+      padding: 24px 28px;
+      border-bottom: 4px solid #84a98c;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #e3ece7;
+      padding: 12px 16px 0 16px;
+      border-bottom: 1px solid #cbd8d0;
+    }
+
+    .tab-btn {
+      background: #d5e2da;
+      color: #2f3e46;
+      border: 1px solid #b8cbc0;
+      border-bottom: none;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border-top-left-radius: 7px;
+      border-top-right-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #f1f6f3;
+    }
+
+    .tab-btn.active {
+      background: #fafcfb;
+      color: #2b5954;
+      border-color: #cbd8d0;
+      position: relative;
+      top: 1px;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 26px 28px;
+      font-size: 16px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-banner {
+      background: #eaf2ee;
+      border-left: 4px solid #6b9080;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border-radius: 0 7px 7px 0;
+      font-size: 16px;
+    }
+
+    .concept-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #2b5954;
+      margin: 0 0 6px 0;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #2f3e46;
+      margin: 22px 0 10px 0;
+      border-bottom: 1px solid #dce6e0;
+      padding-bottom: 6px;
+    }
+
+    p, ul, ol {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 16px;
+    }
+
+    th, td {
+      border: 1px solid #d4dfd9;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    th {
+      background: #e4ede8;
+      font-weight: 700;
+      color: #2f3e46;
+    }
+
+    tr:nth-child(even) td {
+      background: #f3f7f5;
+    }
+
+    .genre-box {
+      background: #f1f5f9;
+      border: 1px solid #cfdbe3;
+      border-radius: 7px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 16px;
+      color: #2f3e46;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #dce8e4;
+      color: #2b5954;
+      margin-right: 8px;
+    }
+
+    .diy-box {
+      background: #f4f8f6;
+      border: 1px solid #c5d6cd;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .diy-header {
+      font-weight: 700;
+      color: #2b5954;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .question-card {
+      border: 1px solid #d4dfd9;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      font-size: 16px;
+    }
+
+    .question-stem {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #2f3e46;
+      font-size: 16px;
+    }
+
+    .options-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 8px;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .options-list label {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+
+    .fill-input {
+      width: 100%;
+      max-width: 540px;
+      padding: 8px 12px;
+      border: 1px solid #a8bfb3;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: inherit;
+      margin-top: 6px;
+      background: #fafcfb;
+      color: #2f3e46;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 22px 0 8px 0;
+      padding: 14px 16px;
+      background: #e6efe9;
+      border-radius: 7px;
+      border: 1px solid #c9d8cf;
+      font-size: 16px;
+    }
+
+    .action-btn {
+      background: #4a7c73;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: #3b665e;
+    }
+
+    .secondary-btn {
+      background: #6c7a86;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: #57636d;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-size: 16px;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: #e3f2e8;
+      border: 1px solid #9ec7ae;
+      color: #1f4d36;
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: #f9e6e4;
+      border: 1px solid #dfb0ab;
+      color: #6e2b27;
+    }
+
+    .score-box {
+      font-weight: 700;
+      color: #2f3e46;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>G8 Semester 2 Midterm Reviewer</h1>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="Grammar Concepts and Practice Test">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="connectives">1. Connectives</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="suggestions">2. Suggestions</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="prepositions">3. Prepositions</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="conditionals">4. Conditionals</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="adverbs">5. Adverbs</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="exclamations">6. Exclamations</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="collocations">7. Collocations</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="reported-speech">8. Reported Speech</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice-test">9. 20-Item Practice Test</button>
+    </nav>
+
+    <!-- TAB 1: CONNECTIVES -->
+    <section id="connectives" class="tab-panel active" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">1. Connectives</div>
+        <p>Connectives link clauses and sentences to show result, reason, addition, or contrast.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>Result:</strong> Use <strong>so</strong> to show what happens as a result.</li>
+        <li><strong>Reason:</strong> Use <strong>because</strong> to show why something happens.</li>
+        <li><strong>Addition:</strong> Use <strong>in addition</strong>, <strong>furthermore</strong>, or <strong>what is more</strong> to add another supporting point.</li>
+        <li><strong>Contrast:</strong> Use <strong>however</strong>, <strong>nevertheless</strong>, or <strong>on the other hand</strong> to show an opposite or surprising idea.</li>
+      </ul>
+
+      <h3>Sample Sentences Using Exam Choices</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Example Sentence</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Result (<strong>so</strong>)</td>
+            <td>I wasn't feeling well, <strong>so</strong> I decided to stay home and rest.</td>
+            <td>Staying home to rest is the result.</td>
+          </tr>
+          <tr>
+            <td>Reason (<strong>because</strong>)</td>
+            <td>You should eat more vegetables <strong>because</strong> they are good for your health.</td>
+            <td>Explains why eating vegetables helps.</td>
+          </tr>
+          <tr>
+            <td>Addition (<strong>in addition / furthermore / what is more</strong>)</td>
+            <td><strong>In addition</strong>, eating leafy greens gives you vitamins; <strong>furthermore</strong>, drinking water keeps you fresh, and <strong>what is more</strong>, whole foods boost daily energy.</td>
+            <td>Adds extra healthy points smoothly.</td>
+          </tr>
+          <tr>
+            <td>Contrast (<strong>however / nevertheless / on the other hand</strong>)</td>
+            <td>She was exhausted; <strong>nevertheless</strong>, she continued working late into the night.</td>
+            <td>Shows working late despite exhaustion.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Connectives help speeches, articles, and commentaries move smoothly from one idea to the next.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>She was exhausted, ______ she continued working late into the night.</p>
+        <input type="text" class="fill-input" id="diy-1-input" placeholder="Type a contrast connective (e.g., nevertheless / however)" />
+        <br /><br />
+        <button type="button" class="action-btn" onclick="checkDiy('diy-1-input', 'diy-1-fb', ['nevertheless', 'however', 'on the other hand'], 'nevertheless / however', 'A contrast connective fits because she kept working even though she was exhausted.')">Check Answer</button>
+        <div class="feedback" id="diy-1-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUGGESTIONS -->
+    <section id="suggestions" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">2. Suggestions</div>
+        <p>Use natural suggestion phrases to propose helpful ideas that fit the situation.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>Why don't we + base verb:</strong> Friendly shared idea (<em>Why don't we take a short break and grab a coffee?</em>).</li>
+        <li><strong>Let's + base verb:</strong> Direct group action (<em>Let's review the material together.</em>).</li>
+        <li><strong>How about + <em>-ing</em> / clause:</strong> Casual idea for a situation (<em>How about we go for a hike in the mountains?</em>).</li>
+        <li><strong>We could + base verb:</strong> Practical option (<em>We could take a taxi instead.</em>).</li>
+      </ul>
+
+      <h3>Sample Sentences Using Exam Choices</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>Example Sentence</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Studying for hours</td>
+            <td><strong>Why don't we take a short break and grab a coffee?</strong></td>
+            <td>Sensible break after long study.</td>
+          </tr>
+          <tr>
+            <td>Catching the last bus late</td>
+            <td><strong>Let's take a taxi instead.</strong></td>
+            <td>Practical way to avoid missing the last ride.</td>
+          </tr>
+          <tr>
+            <td>Nice weather &amp; day off</td>
+            <td><strong>How about we go for a hike in the mountains?</strong></td>
+            <td>Matches good weather and free time.</td>
+          </tr>
+          <tr>
+            <td>Need help with homework</td>
+            <td><strong>Why don't we review the material together?</strong></td>
+            <td>Helpful collaborative way to study.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        In speeches and group talks, clear suggestions help persuade listeners to act together.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>It's getting late, and we need to catch the last bus. Which suggestion is best?</p>
+        <ul class="options-list">
+          <li><label><input type="radio" name="diy-2" value="a" /> a) Let's take a taxi instead.</label></li>
+          <li><label><input type="radio" name="diy-2" value="b" /> b) Let's stay here and wait for the bus.</label></li>
+          <li><label><input type="radio" name="diy-2" value="c" /> c) Why don't we walk to the bus stop?</label></li>
+        </ul>
+        <button type="button" class="action-btn" onclick="checkMc('diy-2', 'a', 'diy-2-fb', 'Taking a taxi instead is the most practical choice when time is tight.')">Check Answer</button>
+        <div class="feedback" id="diy-2-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PREPOSITIONS -->
+    <section id="prepositions" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">3. Prepositions</div>
+        <p>Learn verbs and adjectives together with the exact preposition that follows them.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>apologise for</strong> + noun / <em>-ing</em> verb (say sorry for a delay or mistake).</li>
+        <li><strong>interested in</strong> + noun / <em>-ing</em> verb (curious or eager about something).</li>
+        <li><strong>rely on</strong> + noun / pronoun (depend on or trust).</li>
+        <li><strong>belong to</strong> + person / group (be owned by).</li>
+      </ul>
+
+      <h3>Sample Sentences Using Exam Choices</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Choice</th>
+            <th>Example Sentence</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>for</strong> (<em>apologised for</em>)</td>
+            <td>She apologised <strong>for</strong> the delay in her response.</td>
+            <td>States what she is apologising about.</td>
+          </tr>
+          <tr>
+            <td><strong>in</strong> (<em>interested in</em>)</td>
+            <td>He is interested <strong>in</strong> learning a new language.</td>
+            <td>Followed by the gerund <em>learning</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>on</strong> (<em>rely on</em>)</td>
+            <td>We rely <strong>on</strong> him for advice on the project.</td>
+            <td>Shows trust and dependence.</td>
+          </tr>
+          <tr>
+            <td><strong>to</strong> (<em>belongs to</em>)</td>
+            <td>The book belongs <strong>to</strong> her.</td>
+            <td>Shows who owns the book.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Accurate verb-preposition pairs keep your writing natural in speeches, reviews, and articles.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>Fill in the preposition: 'He is interested ______ learning a new language.'</p>
+        <input type="text" class="fill-input" id="diy-3-input" placeholder="Type: for, in, on, or to" />
+        <br /><br />
+        <button type="button" class="action-btn" onclick="checkDiy('diy-3-input', 'diy-3-fb', ['in'], 'in', 'The correct preposition after interested is in.')">Check Answer</button>
+        <div class="feedback" id="diy-3-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONDITIONALS -->
+    <section id="conditionals" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">4. Conditionals</div>
+        <p>Match the verb tense in the <strong>if</strong>-clause with the main clause to show real, likely, or imaginary situations.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>If-Clause</th>
+            <th>Main Clause</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Zero</strong></td>
+            <td>Present simple</td>
+            <td>Present simple</td>
+            <td>General facts or automatic results.</td>
+          </tr>
+          <tr>
+            <td><strong>First</strong></td>
+            <td>Present simple</td>
+            <td><em>will</em> + base verb</td>
+            <td>Real, possible future events.</td>
+          </tr>
+          <tr>
+            <td><strong>Second</strong></td>
+            <td>Past simple (<em>were</em> / <em>was</em>)</td>
+            <td><em>would</em> + base verb</td>
+            <td>Imaginary present/future situations.</td>
+          </tr>
+          <tr>
+            <td><strong>Third</strong></td>
+            <td>Past perfect (<em>had + p.p.</em>)</td>
+            <td><em>would have + p.p.</em> / <em>could have + p.p.</em></td>
+            <td>Imaginary past situations that cannot be changed.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Sample Sentences Using Exam Patterns</h3>
+      <ul>
+        <li><strong>Zero:</strong> If she <strong>eats</strong> too much chocolate, she <strong>gets</strong> a headache.</li>
+        <li><strong>First:</strong> If it <strong>rains</strong> tomorrow, we <strong>will need</strong> to reschedule the outdoor event.</li>
+        <li><strong>Second:</strong> If I <strong>were</strong> (or <strong>was</strong>) a millionaire, I <strong>would travel</strong> around the world.</li>
+        <li><strong>Third (negative):</strong> If you <strong>hadn't forgotten</strong> your umbrella, you <strong>wouldn't have gotten</strong> wet.</li>
+        <li><strong>Third (positive):</strong> If they <strong>had asked</strong> for directions, they <strong>would have found</strong> the place easily.</li>
+        <li><strong>Third (past ability):</strong> If we <strong>hadn't been</strong> so tired last night, we <strong>could have gone</strong> to the concert.</li>
+        <li><strong>Third (past knowledge):</strong> If I <strong>had known</strong> about the surprise party, I <strong>would have prepared</strong> something special.</li>
+      </ul>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Conditionals help you show cause, warning, and consequence in stories, plays, and persuasive writing.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>Complete the verb: 'If I ______ (know) about the surprise party, I would have prepared something special.'</p>
+        <input type="text" class="fill-input" id="diy-4-input" placeholder="Type the verb form" />
+        <br /><br />
+        <button type="button" class="action-btn" onclick="checkDiy('diy-4-input', 'diy-4-fb', ['had known'], 'had known', 'Third conditional uses had + past participle (had known) in the if-clause.')">Check Answer</button>
+        <div class="feedback" id="diy-4-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ADVERBS -->
+    <section id="adverbs" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">5. Adverbs</div>
+        <p>Adverbs show how an action is done, compare actions, or make adjectives stronger.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>Same form as adjective:</strong> Use <strong>hard</strong> as an adverb meaning with strong effort (<em>worked hard</em>). Do not use <em>hardly</em> to mean with great effort.</li>
+        <li><strong>Comparative speed/manner:</strong> Use <strong>quicker</strong> or <strong>more quickly</strong> when comparing two actions.</li>
+        <li><strong>Add <em>-ly</em>:</strong> Add <em>-ly</em> to <em>extreme</em> to get <strong>extremely</strong> (<em>extremely tired</em>).</li>
+      </ul>
+
+      <h3>Sample Sentences Using Exam Words</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Word</th>
+            <th>Example Sentence</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>hard</strong></td>
+            <td>The students worked <strong>hard</strong> to prepare for the exam.</td>
+            <td>Means putting in strong effort.</td>
+          </tr>
+          <tr>
+            <td><strong>quicker / more quickly</strong></td>
+            <td>He runs <strong>quicker</strong> (or <strong>more quickly</strong>) than his friends.</td>
+            <td>Compares how fast he runs.</td>
+          </tr>
+          <tr>
+            <td><strong>extremely</strong></td>
+            <td>She was <strong>extremely</strong> tired after the long journey.</td>
+            <td>Makes the adjective <em>tired</em> stronger.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Exact adverbs sharpen tone and description in ads, reviews, and poetry responses.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>Form an adverb from <strong>hard</strong>: 'The students worked ______ to prepare for the exam.'</p>
+        <input type="text" class="fill-input" id="diy-5-input" placeholder="Type the adverb" />
+        <br /><br />
+        <button type="button" class="action-btn" onclick="checkDiy('diy-5-input', 'diy-5-fb', ['hard'], 'hard', 'Hard already acts as the adverb meaning with great effort.')">Check Answer</button>
+        <div class="feedback" id="diy-5-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: EXCLAMATIONS -->
+    <section id="exclamations" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">6. Exclamations</div>
+        <p>Exclamatory sentences express strong feeling and end with an exclamation mark (<code>!</code>).</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>What + (a/an) + adjective + noun + subject + verb!:</strong> Use <strong>What</strong> before a noun phrase (<em>What a great job he did!</em> / <em>What an amazing performance it was!</em>).</li>
+        <li><strong>How + adjective + subject + verb!:</strong> Use <strong>How</strong> before an adjective without a noun right after it (<em>How beautiful this painting is!</em>).</li>
+        <li><strong>Word order:</strong> Keep the subject before the verb (<em>it was</em>, <em>he did</em>, <em>this painting is</em>).</li>
+      </ul>
+
+      <h3>Sample Sentences Using Exam Items</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Sentence</th>
+            <th>Exclamatory Rewrite</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>This is the most beautiful painting I've ever seen.</td>
+            <td><strong>How beautiful this painting is!</strong> (or <strong>What a beautiful painting I've ever seen!</strong>)</td>
+            <td>Ends with <code>!</code> to show strong admiration.</td>
+          </tr>
+          <tr>
+            <td>He really did a great job with that project.</td>
+            <td><strong>What a great job he did with that project!</strong></td>
+            <td>Subject (<em>he</em>) comes before verb (<em>did</em>).</td>
+          </tr>
+          <tr>
+            <td>It was an amazing performance.</td>
+            <td><strong>What an amazing performance it was!</strong></td>
+            <td>Uses <em>an</em> before <em>amazing</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Exclamations add emotion and liveliness to play dialogue and stories.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>Rewrite as an exclamation: 'It was an amazing performance.'</p>
+        <input type="text" class="fill-input" id="diy-6-input" placeholder="Type your exclamatory sentence" />
+        <br /><br />
+        <button type="button" class="action-btn" onclick="checkDiy('diy-6-input', 'diy-6-fb', ['what an amazing performance it was', 'what an amazing performance it was!', 'how amazing that performance was', 'how amazing that performance was!'], 'What an amazing performance it was!', 'Use What an + adjective + noun + subject + verb!')">Check Answer</button>
+        <div class="feedback" id="diy-6-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: COLLOCATIONS -->
+    <section id="collocations" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">7. Collocations</div>
+        <p>Collocations are natural word pairs that fit together smoothly in English.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>reducing waste:</strong> Cutting down rubbish or discarded materials.</li>
+        <li><strong>carbon footprint:</strong> Total greenhouse gas emissions caused by a person, group, or activity.</li>
+        <li><strong>water contamination:</strong> Pollution of rivers, lakes, or water supplies by harmful substances.</li>
+      </ul>
+
+      <h3>Sample Sentences Using All Three Exam Collocations</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Collocation</th>
+            <th>Example Sentence</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>reducing waste</strong></td>
+            <td>Our school helps with <strong>reducing waste</strong> by sorting trash and using reusable bottles.</td>
+            <td>About cutting down rubbish.</td>
+          </tr>
+          <tr>
+            <td><strong>carbon footprint</strong></td>
+            <td>Taking public transport or walking lowers your daily <strong>carbon footprint</strong>.</td>
+            <td>About lowering emissions.</td>
+          </tr>
+          <tr>
+            <td><strong>water contamination</strong></td>
+            <td>Dumping chemicals into streams causes <strong>water contamination</strong> and harms wildlife.</td>
+            <td>About water pollution.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Topic-specific collocations strengthen environmental plays, speeches, and articles.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>Complete the sentence using one of the three collocations: 'Polluted streams suffer from ______.'</p>
+        <input type="text" class="fill-input" id="diy-7-input" placeholder="Type the collocation" />
+        <br /><br />
+        <button type="button" class="action-btn" onclick="checkDiy('diy-7-input', 'diy-7-fb', ['water contamination'], 'water contamination', 'Water contamination fits polluting water with harmful substances.')">Check Answer</button>
+        <div class="feedback" id="diy-7-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: REPORTED SPEECH -->
+    <section id="reported-speech" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">8. Reported Speech</div>
+        <p>In formal reported speech, replace plain <em>said</em> with an accurate reporting verb and remove quotation marks.</p>
+      </div>
+
+      <h3>Simple Rules</h3>
+      <ul>
+        <li><strong>warned:</strong> Used when someone cautions against danger or harm.</li>
+        <li><strong>explained:</strong> Used when someone shares information or makes a plan clear.</li>
+        <li><strong>suggested:</strong> Used when someone proposes an idea or action.</li>
+        <li><strong>Adjust tense &amp; time words:</strong> Shift tenses and time expressions when needed (<em>will &rarr; would</em>, <em>next year &rarr; the following year</em>).</li>
+      </ul>
+
+      <h3>Sample Sentences Using All Three Exam Reporting Verbs</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Direct Speech</th>
+            <th>Formal Reported Speech</th>
+            <th>Quick Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"You really must stop using single-use plastics if you want to save the local river," said Dr. Aris.</td>
+            <td>Dr. Aris <strong>warned</strong> that they had to stop using single-use plastics if they wanted to save the local river.</td>
+            <td>Uses <strong>warned</strong> for a serious warning.</td>
+          </tr>
+          <tr>
+            <td>"The new recycling program will reduce town waste by 40% next year," said the project manager.</td>
+            <td>The project manager <strong>explained</strong> that the new recycling program would reduce town waste by 40% the following year.</td>
+            <td>Uses <strong>explained</strong>; <em>will &rarr; would</em>, <em>next year &rarr; the following year</em>.</td>
+          </tr>
+          <tr>
+            <td>"Why don't we start a community composting initiative on the school grounds?" said the biology teacher.</td>
+            <td>The biology teacher <strong>suggested</strong> starting a community composting initiative on the school grounds.</td>
+            <td>Uses <strong>suggested</strong> for a proposal.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="genre-box">
+        <span class="badge">Writing Connection</span>
+        Exact reporting verbs make summaries, articles, and poetry responses clear and formal.
+      </div>
+
+      <div class="diy-box">
+        <div class="diy-header">Do It Yourself (1-Item Check)</div>
+        <p>Choose the right reporting verb: '"The new recycling program will reduce town waste by 40% next year," said the project manager.'</p>
+        <ul class="options-list">
+          <li><label><input type="radio" name="diy-8" value="a" /> a) explained</label></li>
+          <li><label><input type="radio" name="diy-8" value="b" /> b) warned</label></li>
+          <li><label><input type="radio" name="diy-8" value="c" /> c) suggested</label></li>
+        </ul>
+        <button type="button" class="action-btn" onclick="checkMc('diy-8', 'a', 'diy-8-fb', 'Explained best fits stating how the program will reduce waste.')">Check Answer</button>
+        <div class="feedback" id="diy-8-fb"></div>
+      </div>
+    </section>
+
+    <!-- TAB 9: 20-ITEM PRACTICE TEST -->
+    <section id="practice-test" class="tab-panel" role="tabpanel">
+      <div class="section-banner">
+        <div class="concept-title">20-Item Practice Test</div>
+        <p>Answer all 20 questions below, then scroll to the bottom and click <strong>Check My Answers</strong> to see your score and simple explanations.</p>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="controls-bar">
+        <button type="button" class="action-btn" id="check-all-btn">Check My Answers</button>
+        <button type="button" class="secondary-btn" id="reset-test-btn">Reset Test</button>
+        <span class="score-box" id="score-display">Score: Not yet checked</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab');
+        tabButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach((p) => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[!.,?]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkDiy(inputId, fbId, acceptedList, displayAns, note) {
+      const val = normalizeText(document.getElementById(inputId).value);
+      const fb = document.getElementById(fbId);
+      if (acceptedList.some((acc) => normalizeText(acc) === val)) {
+        fb.className = 'feedback correct';
+        fb.innerHTML = `<strong>Correct!</strong> ${note}`;
+      } else {
+        fb.className = 'feedback incorrect';
+        fb.innerHTML = `<strong>Try again (Answer: ${displayAns}).</strong> ${note}`;
+      }
+    }
+
+    function checkMc(radioName, correctLetter, fbId, note) {
+      const selected = document.querySelector(`input[name="${radioName}"]:checked`);
+      const fb = document.getElementById(fbId);
+      if (selected && selected.value === correctLetter) {
+        fb.className = 'feedback correct';
+        fb.innerHTML = `<strong>Correct!</strong> ${note}`;
+      } else {
+        fb.className = 'feedback incorrect';
+        fb.innerHTML = `<strong>Try again (Answer: ${correctLetter.toUpperCase()}).</strong> ${note}`;
+      }
+    }
+
+    const quizData = [
+      {
+        id: 1,
+        topic: "Connectives",
+        type: "mc",
+        question: "1. I wasn't feeling well, ______ I decided to stay home and rest.",
+        options: ["a) so", "b) because", "c) nevertheless", "d) in addition"],
+        answer: "a",
+        explanation: "'So' shows the result of not feeling well."
+      },
+      {
+        id: 2,
+        topic: "Connectives",
+        type: "mc",
+        question: "2. You should eat more vegetables, ______ they are good for your health.",
+        options: ["a) so", "b) because", "c) nevertheless", "d) however"],
+        answer: "b",
+        explanation: "'Because' gives the reason for eating more vegetables."
+      },
+      {
+        id: 3,
+        topic: "Connectives",
+        type: "fill",
+        question: "3. Complete with a contrast connective: 'She was exhausted, ______ she continued working late into the night.'",
+        accepted: ["nevertheless", "however", "on the other hand"],
+        displayAnswer: "nevertheless / however",
+        explanation: "A contrast connective shows she worked late despite being exhausted."
+      },
+      {
+        id: 4,
+        topic: "Suggestions",
+        type: "mc",
+        question: "4. You've been studying for hours. What should I suggest?",
+        options: [
+          "a) Why don't we take a short break and grab a coffee?",
+          "b) Why don't we continue studying for a few more hours?",
+          "c) How about you finish all the chapters now?",
+          "d) Let's stay awake all night."
+        ],
+        answer: "a",
+        explanation: "Taking a short break is a helpful suggestion after hours of studying."
+      },
+      {
+        id: 5,
+        topic: "Suggestions",
+        type: "mc",
+        question: "5. The weather looks nice, and we have the day off. What should I suggest?",
+        options: [
+          "a) How about we go for a hike in the mountains?",
+          "b) Let's spend the whole day indoors.",
+          "c) Why don't we stay in and watch movies?",
+          "d) Let's do extra chores."
+        ],
+        answer: "a",
+        explanation: "Going for a hike in the mountains fits nice weather and a day off."
+      },
+      {
+        id: 6,
+        topic: "Prepositions",
+        type: "mc",
+        question: "6. She apologised ______ the delay in her response.",
+        options: ["a) for", "b) in", "c) on", "d) to"],
+        answer: "a",
+        explanation: "We say 'apologise for' a delay or mistake."
+      },
+      {
+        id: 7,
+        topic: "Prepositions",
+        type: "fill",
+        question: "7. Fill in the preposition: 'We rely ______ him for advice on the project.'",
+        accepted: ["on", "upon"],
+        displayAnswer: "on",
+        explanation: "'Rely on' means depend on or trust."
+      },
+      {
+        id: 8,
+        topic: "Prepositions",
+        type: "mc",
+        question: "8. He is interested ______ learning a new language, and the book belongs ______ her.",
+        options: ["a) in / to", "b) for / on", "c) on / to", "d) in / for"],
+        answer: "a",
+        explanation: "The right pairs are 'interested in' and 'belongs to'."
+      },
+      {
+        id: 9,
+        topic: "Conditionals",
+        type: "mc",
+        question: "9. If you ______ your umbrella, you wouldn't have gotten wet.",
+        options: [
+          "a) hadn't forgotten",
+          "b) didn't forget",
+          "c) don't forget",
+          "d) wouldn't forget"
+        ],
+        answer: "a",
+        explanation: "Third conditional uses 'hadn't forgotten' with 'wouldn't have gotten'."
+      },
+      {
+        id: 10,
+        topic: "Conditionals",
+        type: "fill",
+        question: "10. Complete with the correct form of 'be': 'If I ______ a millionaire, I would travel around the world.'",
+        accepted: ["were", "was"],
+        displayAnswer: "were (or was)",
+        explanation: "Second conditional uses past tense ('were' or 'was') for an imaginary situation."
+      },
+      {
+        id: 11,
+        topic: "Conditionals",
+        type: "mc",
+        question: "11. If she ______ too much chocolate, she gets a headache.",
+        options: ["a) eats", "b) ate", "c) had eaten", "d) will eat"],
+        answer: "a",
+        explanation: "Zero conditional uses present simple ('eats') in both clauses for a general fact."
+      },
+      {
+        id: 12,
+        topic: "Conditionals",
+        type: "mc",
+        question: "12. If we ______ so tired last night, we could have gone to the concert.",
+        options: ["a) hadn't been", "b) weren't", "c) aren't", "d) wouldn't be"],
+        answer: "a",
+        explanation: "Third conditional uses past perfect ('hadn't been') with 'could have gone'."
+      },
+      {
+        id: 13,
+        topic: "Adverbs",
+        type: "fill",
+        question: "13. Form an adverb from 'extreme': 'She was ______ tired after the long journey.'",
+        accepted: ["extremely"],
+        displayAnswer: "extremely",
+        explanation: "Add '-ly' to 'extreme' to form 'extremely'."
+      },
+      {
+        id: 14,
+        topic: "Adverbs",
+        type: "mc",
+        question: "14. Which sentence uses the adverb correctly to mean with great effort?",
+        options: [
+          "a) The students worked hard to prepare for the exam.",
+          "b) The students worked hardly to prepare for the exam.",
+          "c) The students worked hard-ly to prepare for the exam.",
+          "d) The students worked harderly to prepare for the exam."
+        ],
+        answer: "a",
+        explanation: "'Hard' means with great effort; 'hardly' means almost not."
+      },
+      {
+        id: 15,
+        topic: "Adverbs",
+        type: "mc",
+        question: "15. He runs ______ than his friends.",
+        options: ["a) quicker", "b) quick", "c) quicklyest", "d) most quick"],
+        answer: "a",
+        explanation: "'Quicker' (or 'more quickly') compares how fast he runs."
+      },
+      {
+        id: 16,
+        topic: "Exclamations",
+        type: "mc",
+        question: "16. Which is the correct exclamation for 'It was an amazing performance'?",
+        options: [
+          "a) What an amazing performance it was!",
+          "b) What a amazing performance it was!",
+          "c) How an amazing performance was it!",
+          "d) What amazing performance was it."
+        ],
+        answer: "a",
+        explanation: "Use 'What an + adjective + noun + subject + verb!'."
+      },
+      {
+        id: 17,
+        topic: "Exclamations",
+        type: "fill",
+        question: "17. Rewrite as an exclamation: 'He really did a great job with that project.'",
+        accepted: [
+          "what a great job he did with that project!",
+          "what a great job he did with that project",
+          "what a great job he did!",
+          "what a great job he did"
+        ],
+        displayAnswer: "What a great job he did with that project!",
+        explanation: "Use 'What a + adjective + noun + subject + verb!'."
+      },
+      {
+        id: 18,
+        topic: "Collocations",
+        type: "mc",
+        question: "18. Which collocation refers to polluting water with harmful substances?",
+        options: [
+          "a) water contamination",
+          "b) carbon footprint",
+          "c) reducing waste",
+          "d) clean energy"
+        ],
+        answer: "a",
+        explanation: "'Water contamination' means making water dirty or unsafe with pollutants."
+      },
+      {
+        id: 19,
+        topic: "Collocations",
+        type: "fill",
+        question: "19. Complete the collocation: 'Cycling instead of driving reduces your ______ footprint.'",
+        accepted: ["carbon"],
+        displayAnswer: "carbon",
+        explanation: "'Carbon footprint' is the standard collocation."
+      },
+      {
+        id: 20,
+        topic: "Reported Speech",
+        type: "mc",
+        question: "20. 'Why don't we start a community composting initiative on the school grounds?' -> The biology teacher ______ starting a community composting initiative on the school grounds.",
+        options: ["a) suggested", "b) warned", "c) explained", "d) shouted"],
+        answer: "a",
+        explanation: "'Suggested' fits reporting a proposal or idea."
+      }
+    ];
+
+    const container = document.getElementById('questions-container');
+
+    quizData.forEach((q) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.dataset.id = q.id;
+
+      const stem = document.createElement('div');
+      stem.className = 'question-stem';
+      stem.textContent = q.question;
+      card.appendChild(stem);
+
+      if (q.type === 'mc') {
+        const list = document.createElement('ul');
+        list.className = 'options-list';
+        q.options.forEach((optText) => {
+          const letter = optText.trim().charAt(0).toLowerCase();
+          const li = document.createElement('li');
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = `q-${q.id}`;
+          input.value = letter;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(optText));
+          li.appendChild(label);
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+      } else {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'fill-input';
+        input.id = `q-input-${q.id}`;
+        input.placeholder = 'Type your answer here...';
+        card.appendChild(input);
+      }
+
+      const feedback = document.createElement('div');
+      feedback.className = 'feedback';
+      feedback.id = `feedback-${q.id}`;
+      card.appendChild(feedback);
+
+      container.appendChild(card);
+    });
+
+    document.getElementById('check-all-btn').addEventListener('click', () => {
+      let score = 0;
+
+      quizData.forEach((q) => {
+        const feedback = document.getElementById(`feedback-${q.id}`);
+        let isCorrect = false;
+
+        if (q.type === 'mc') {
+          const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+          if (selected && selected.value === q.answer) {
+            isCorrect = true;
+          }
+        } else {
+          const val = normalizeText(document.getElementById(`q-input-${q.id}`).value);
+          if (q.accepted.some((acc) => normalizeText(acc) === val)) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score += 1;
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+        } else {
+          const ansDisplay = q.type === 'mc' ? q.answer.toUpperCase() : q.displayAnswer;
+          feedback.className = 'feedback incorrect';
+          feedback.innerHTML = `<strong>Review Needed (Answer: ${ansDisplay}).</strong> ${q.explanation}`;
+        }
+      });
+
+      document.getElementById('score-display').textContent = `Score: ${score} / ${quizData.length}`;
+    });
+
+    document.getElementById('reset-test-btn').addEventListener('click', () => {
+      document.querySelectorAll('#questions-container input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll('#questions-container input[type="text"]').forEach((t) => (t.value = ''));
+      document.querySelectorAll('#questions-container .feedback').forEach((f) => {
+        f.className = 'feedback';
+        f.innerHTML = '';
+      });
+      document.getElementById('score-display').textContent = 'Score: Not yet checked';
+    });
+  </script>
+</body>
+</html>
