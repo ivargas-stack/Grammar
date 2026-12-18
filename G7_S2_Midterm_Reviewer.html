@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G7 Semester 2 Exam Reviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Calm pastel sage, warm sand/linen, and muted slate palette with 12px base font */
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-surface: #ffffff;
+      --bg-sage-soft: #eef3ef;
+      --bg-sage-pill: #dce7de;
+      --bg-sand-soft: #f2efe8;
+      --border-calm: #dce2dc;
+      --border-strong: #c4d1c7;
+      --text-main: #2e3a35;
+      --text-muted: #5a6862;
+      --accent-sage: #4a6b53;
+      --accent-sage-hover: #3b5743;
+      --accent-slate: #475b63;
+      --ok-bg: #e7f1ea;
+      --ok-border: #8cb598;
+      --ok-text: #285236;
+      --warn-bg: #f9efe4;
+      --warn-border: #d6ad7c;
+      --warn-text: #6e4a1f;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      line-height: 1.55;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .calm-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-calm);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(46, 58, 53, 0.04);
+    }
+
+    .calm-sage-box {
+      background-color: var(--bg-sage-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+    }
+
+    .calm-sand-box {
+      background-color: var(--bg-sand-soft);
+      border: 1px solid #e6e2d8;
+      border-radius: 8px;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-sage-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-calm);
+      border-radius: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--bg-sage-pill);
+      color: var(--text-main);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--accent-sage);
+      color: #ffffff;
+      border-color: var(--accent-sage);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(46, 58, 53, 0.14);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-sage);
+      color: #ffffff;
+      border: 1px solid var(--accent-sage);
+      border-radius: 7px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-sage-hover);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-sage-soft);
+    }
+
+    .highlight-word {
+      background-color: var(--bg-sage-pill);
+      color: var(--accent-sage);
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .feedback-ok {
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      border-radius: 8px;
+    }
+
+    .feedback-warn {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 8px;
+    }
+
+    .calm-input, .calm-select {
+      font-size: 12px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 6px 10px;
+    }
+
+    .calm-input:focus, .calm-select:focus {
+      outline: 2px solid rgba(74, 107, 83, 0.25);
+      border-color: var(--accent-sage);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:px-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+
+    <!-- Top Exam Reviewer Header -->
+    <header class="calm-card p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#eef3ef] text-[#4a6b53] border border-[#dce7de] mb-1.5">
+            <span>Grade 7 • Semester 2 • Writing &amp; Grammar</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#2e3a35]">
+            G7 Semester 2 Exam Reviewer
+          </h1>
+          <p class="text-[#5a6862] mt-1">
+            Review each grammar concept clearly, inspect sample sentences modeled on your exam tasks, try a 1-item DIY check after every topic, and finish with the 20-item practice test.
+          </p>
+        </div>
+        <div class="calm-sand-box px-3.5 py-2.5 text-[11px] text-[#5a6862] shrink-0">
+          <div class="font-semibold text-[#2e3a35]">Topics Covered (5)</div>
+          <div>Extreme &amp; Compound Adjectives • Conjunctions</div>
+          <div>Present Perfect • Verb + Preposition</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav aria-label="Grammar Concept Tabs" class="calm-card p-2.5">
+      <div role="tablist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <button id="tab-extreme" role="tab" aria-selected="true" aria-controls="panel-extreme" class="tab-btn px-3 py-2 text-left cursor-pointer" onclick="switchTab('extreme')">
+          <div class="text-[10px] uppercase tracking-wider opacity-80">Tab 1</div>
+          <div class="font-semibold truncate">Extreme Adjectives</div>
+        </button>
+        <button id="tab-compound" role="tab" aria-selected="false" aria-controls="panel-compound" class="tab-btn px-3 py-2 text-left cursor-pointer" onclick="switchTab('compound')">
+          <div class="text-[10px] uppercase tracking-wider opacity-80">Tab 2</div>
+          <div class="font-semibold truncate">Compound Adjectives</div>
+        </button>
+        <button id="tab-conjunctions" role="tab" aria-selected="false" aria-controls="panel-conjunctions" class="tab-btn px-3 py-2 text-left cursor-pointer" onclick="switchTab('conjunctions')">
+          <div class="text-[10px] uppercase tracking-wider opacity-80">Tab 3</div>
+          <div class="font-semibold truncate">Conjunctions</div>
+        </button>
+        <button id="tab-perfect" role="tab" aria-selected="false" aria-controls="panel-perfect" class="tab-btn px-3 py-2 text-left cursor-pointer" onclick="switchTab('perfect')">
+          <div class="text-[10px] uppercase tracking-wider opacity-80">Tab 4</div>
+          <div class="font-semibold truncate">Present Perfect</div>
+        </button>
+        <button id="tab-prepositions" role="tab" aria-selected="false" aria-controls="panel-prepositions" class="tab-btn px-3 py-2 text-left cursor-pointer" onclick="switchTab('prepositions')">
+          <div class="text-[10px] uppercase tracking-wider opacity-80">Tab 5</div>
+          <div class="font-semibold truncate">Verb + Preposition</div>
+        </button>
+        <button id="tab-test20" role="tab" aria-selected="false" aria-controls="panel-test20" class="tab-btn px-3 py-2 text-left cursor-pointer" onclick="switchTab('test20')">
+          <div class="text-[10px] uppercase tracking-wider opacity-80">Tab 6</div>
+          <div class="font-semibold truncate">20-Item Test</div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: EXTREME ADJECTIVES -->
+    <section id="panel-extreme" role="tabpanel" aria-labelledby="tab-extreme" class="tab-panel space-y-4">
+      <div class="calm-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6ebe6] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4a6b53]">Concept 1 • Task I &amp; Task II</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e3a35]">Extreme Adjectives</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[#eef3ef] text-[#4a6b53] text-[11px] font-medium">Non-Gradable Strong Meaning</span>
+        </div>
+
+        <div class="space-y-2.5 text-[#2e3a35]">
+          <p>
+            <strong>Extreme adjectives</strong> already express the strongest or maximum degree of a quality—they often mean <em>"very + regular adjective."</em> Because their meaning is already at the top scale, they are usually <strong>non-gradable</strong>.
+          </p>
+          <div class="calm-sage-box p-3.5 space-y-2">
+            <div class="font-semibold text-[#4a6b53]">Key Rules to Remember for Exams:</div>
+            <ul class="list-disc pl-5 space-y-1 text-[#2e3a35]">
+              <li><strong>Avoid "very" before extreme adjectives:</strong> We normally say <em>very big</em>, not <em>very enormous</em>. When you want to intensify an extreme adjective, use words like <strong>absolutely</strong> or <strong>completely</strong> (e.g., <em>absolutely freezing</em>, <em>completely unforgettable</em>).</li>
+              <li><strong>Spot both standalone and descriptive extremes:</strong> In your exam passages, words like <span class="highlight-word">enormous</span>, <span class="highlight-word">magnificent</span>, <span class="highlight-word">unforgettable</span>, and <span class="highlight-word">iconic</span> describe landmarks, while <span class="highlight-word">freezing</span>, <span class="highlight-word">starving</span>, and <span class="highlight-word">hilarious</span> match <em>very cold</em>, <em>very hungry</em>, and <em>very funny</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Quick Reference Conversion Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse border border-[#dce2dc] rounded-lg overflow-hidden">
+            <thead>
+              <tr class="bg-[#eef3ef] text-[#2e3a35]">
+                <th class="p-2.5 border-b border-[#dce2dc] font-semibold">Regular Phrase ("very + adj.")</th>
+                <th class="p-2.5 border-b border-[#dce2dc] font-semibold">Extreme Adjective</th>
+                <th class="p-2.5 border-b border-[#dce2dc] font-semibold">Natural Intensifier Option</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e8ece8]">
+              <tr>
+                <td class="p-2.5">very big / very large</td>
+                <td class="p-2.5"><span class="highlight-word">enormous</span> / <span class="highlight-word">huge</span></td>
+                <td class="p-2.5 text-[#5a6862]">absolutely enormous</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">very cold</td>
+                <td class="p-2.5"><span class="highlight-word">freezing</span></td>
+                <td class="p-2.5 text-[#5a6862]">absolutely freezing</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">very hungry</td>
+                <td class="p-2.5"><span class="highlight-word">starving</span></td>
+                <td class="p-2.5 text-[#5a6862]">completely starving</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">very funny</td>
+                <td class="p-2.5"><span class="highlight-word">hilarious</span></td>
+                <td class="p-2.5 text-[#5a6862]">absolutely hilarious</td>
+              </tr>
+              <tr>
+                <td class="p-2.5">very impressive / grand</td>
+                <td class="p-2.5"><span class="highlight-word">magnificent</span> / <span class="highlight-word">iconic</span></td>
+                <td class="p-2.5 text-[#5a6862]">truly magnificent / an iconic landmark</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sample Sentences -->
+        <div class="space-y-2.5">
+          <h3 class="font-semibold text-[#2e3a35]">Sample Sentences</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"The Great Wall of China is an <span class="highlight-word">enormous</span> structure with <span class="highlight-word">magnificent</span> views."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Enormous</strong> (very big) and <strong>magnificent</strong> (very grand/impressive) are extreme adjectives from the Great Wall passage.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"Visiting the landmark gives travellers an <span class="highlight-word">unforgettable</span> and <span class="highlight-word">iconic</span> experience."</div>
+              <p class="text-[11px] text-[#5a6862]">Both <strong>unforgettable</strong> and <strong>iconic</strong> express strong, vivid qualities without needing "very."</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"The sea water was <span class="highlight-word">freezing</span>, yet the swimmers felt <span class="highlight-word">starving</span> afterward."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Freezing</strong> replaces <em>very cold</em>, and <strong>starving</strong> replaces <em>very hungry</em>.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"A <span class="highlight-word">hilarious</span> clown cheered everyone up after a <span class="highlight-word">huge</span> wave crashed ashore."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Hilarious</strong> means <em>very funny</em>, and <strong>huge</strong> means <em>very big</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Item DIY Practice Test -->
+        <div class="calm-sage-box p-4 space-y-3 border-2 border-[#b7cbbd]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#4a6b53] uppercase tracking-wide text-[11px]">DIY Practice Test • 1 Item (Extreme Adjectives)</span>
+            <span class="text-[11px] text-[#5a6862]">Try It Yourself</span>
+          </div>
+          <p class="font-medium text-[#2e3a35]">
+            After hiking up the steep stone steps in the wind, the climbers were <strong>very cold</strong> and <strong>very hungry</strong>. Which pair gives the best <strong>extreme adjectives</strong> for <em>very cold</em> and <em>very hungry</em>?
+          </p>
+          <div class="space-y-1.5" id="diy-extreme-options">
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-extreme" value="A" class="accent-[#4a6b53]" />
+              <span>A) chilly and famished</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-extreme" value="B" class="accent-[#4a6b53]" />
+              <span>B) freezing and starving</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-extreme" value="C" class="accent-[#4a6b53]" />
+              <span>C) very frozen and very starved</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" class="btn-primary px-3.5 py-1.5 font-medium cursor-pointer" onclick="checkDiy('extreme')">Check Answer</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="revealDiy('extreme')">Show Explanation</button>
+          </div>
+          <div id="diy-extreme-feedback" class="hidden p-3 text-[12px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPOUND ADJECTIVES -->
+    <section id="panel-compound" role="tabpanel" aria-labelledby="tab-compound" class="tab-panel hidden space-y-4">
+      <div class="calm-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6ebe6] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4a6b53]">Concept 2 • Task I</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e3a35]">Compound Adjectives</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[#eef3ef] text-[#4a6b53] text-[11px] font-medium">Two or More Words Acting as One Modifier</span>
+        </div>
+
+        <div class="space-y-2.5 text-[#2e3a35]">
+          <p>
+            A <strong>compound adjective</strong> is made of two or more words working together as a single adjective to describe a noun. They are frequently joined with a <strong>hyphen (-)</strong> when placed before a noun.
+          </p>
+          <div class="calm-sage-box p-3.5 space-y-2">
+            <div class="font-semibold text-[#4a6b53]">Common Patterns &amp; Exam Clues:</div>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Noun + Past Participle:</strong> <span class="highlight-word">stone-built</span> (built of stone), <span class="highlight-word">hand-crafted</span> (crafted by hand), <span class="highlight-word">sun-dried</span>.</li>
+              <li><strong>Adverb/Adjective + Participle:</strong> <span class="highlight-word">well-known</span> (famous/widely known), <span class="highlight-word">long-lasting</span>.</li>
+              <li><strong>Number + Singular Noun:</strong> <span class="highlight-word">ten-minute</span> walk, <span class="highlight-word">two-hour</span> trip (notice the noun stays singular inside the compound adjective!).</li>
+              <li><strong>Exam Tip:</strong> In the Great Wall paragraph, look right in front of nouns like <em>pathways</em>, <em>towers</em>, and <em>symbol</em>—even if a worksheet omits a hyphen in print (like <em>stone built</em>, <em>hand crafted</em>, <em>well known</em>), standard grammar hyphens them before a noun (<span class="highlight-word">stone-built</span>, <span class="highlight-word">hand-crafted</span>, <span class="highlight-word">well-known</span>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sample Sentences -->
+        <div class="space-y-2.5">
+          <h3 class="font-semibold text-[#2e3a35]">Sample Sentences</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"Visitors walk along <span class="highlight-word">stone-built</span> pathways winding over steep ridges."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Stone-built</strong> combines noun (<em>stone</em>) + past participle (<em>built</em>) to modify <em>pathways</em>.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"Watchtowers include carefully <span class="highlight-word">hand-crafted</span> details from earlier dynasties."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Hand-crafted</strong> joins <em>hand</em> and <em>crafted</em> to describe how the towers were made.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"The landmark remains a <span class="highlight-word">well-known</span> symbol of history and culture."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Well-known</strong> modifies the singular noun <em>symbol</em>.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"After a <span class="highlight-word">fifteen-minute</span> climb, we enjoyed <span class="highlight-word">long-lasting</span> memories."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Fifteen-minute</strong> uses singular <em>minute</em>; <strong>long-lasting</strong> describes lasting memories.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Item DIY Practice Test -->
+        <div class="calm-sage-box p-4 space-y-3 border-2 border-[#b7cbbd]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#4a6b53] uppercase tracking-wide text-[11px]">DIY Practice Test • 1 Item (Compound Adjectives)</span>
+            <span class="text-[11px] text-[#5a6862]">Try It Yourself</span>
+          </div>
+          <p class="font-medium text-[#2e3a35]">
+            Type the correctly hyphenated compound adjective that completes this sentence: <em>"The museum displays a __________ wooden sculpture carved by local artists."</em> (Hint: made by hand)
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="diy-compound-input" type="text" placeholder="Type compound adjective..." class="calm-input w-full sm:w-64" />
+            <button type="button" class="btn-primary px-3.5 py-1.5 font-medium cursor-pointer" onclick="checkDiy('compound')">Check Answer</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="revealDiy('compound')">Show Explanation</button>
+          </div>
+          <div id="diy-compound-feedback" class="hidden p-3 text-[12px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONJUNCTIONS (ADDITION & PURPOSE) -->
+    <section id="panel-conjunctions" role="tabpanel" aria-labelledby="tab-conjunctions" class="tab-panel hidden space-y-4">
+      <div class="calm-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6ebe6] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4a6b53]">Concept 3 • Task III &amp; Task IV</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e3a35]">Conjunctions of Addition &amp; Purpose</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[#eef3ef] text-[#4a6b53] text-[11px] font-medium">Goal vs. Extra Information</span>
+        </div>
+
+        <div class="space-y-3 text-[#2e3a35]">
+          <p>
+            In Grade 7 Writing and Grammar, you need to pick the right connecting word and tell whether it shows <strong>purpose</strong> (<em>why / goal / intention</em>) or <strong>addition</strong> (<em>adding another point, action, or detail</em>).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="calm-sage-box p-3.5 space-y-1.5">
+              <div class="font-bold text-[#4a6b53]">Purpose Conjunctions / Phrases (Why?)</div>
+              <p class="text-[11px] text-[#5a6862]">Answer the question <strong>"For what goal or reason?"</strong></p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>so that + subject + verb/modal:</strong> <em>...so that she could analyse them...</em> / <em>...so that she could improve...</em></li>
+                <li><strong>in order to / so as to / to + base verb (infinitive):</strong> <em>...in order to hear...</em> / <em>...so as to avoid waking...</em> / <em>...to fix...</em></li>
+              </ul>
+            </div>
+
+            <div class="calm-sand-box p-3.5 space-y-1.5">
+              <div class="font-bold text-[#2e3a35]">Addition Conjunctions / Linkers (And More)</div>
+              <p class="text-[11px] text-[#5a6862]">Add a second action, idea, or quality without stating a goal.</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>and / also / as well / furthermore:</strong> <em>...and added a new safety feature.</em> / <em>...was also surprisingly entertaining.</em></li>
+                <li><strong>in addition to + noun / -ing verb:</strong> used to add another item or action alongside the main one.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Sentences -->
+        <div class="space-y-2.5">
+          <h3 class="font-semibold text-[#2e3a35]">Sample Sentences</h3>
+          <div class="space-y-2">
+            <div class="calm-sand-box p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-medium">"The scientist recorded the results carefully <span class="highlight-word">so that</span> she could analyse them accurately."</div>
+                <div class="text-[11px] text-[#5a6862]">Followed by a full clause (<em>she could analyse</em>) expressing a goal.</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#eef3ef] text-[#4a6b53] font-semibold text-[11px] shrink-0">Purpose</span>
+            </div>
+
+            <div class="calm-sand-box p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-medium">"She kept the door slightly open <span class="highlight-word">in order to</span> hear when the visitors arrived."</div>
+                <div class="text-[11px] text-[#5a6862]">Followed by base verb <em>hear</em> to show her intention.</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#eef3ef] text-[#4a6b53] font-semibold text-[11px] shrink-0">Purpose</span>
+            </div>
+
+            <div class="calm-sand-box p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-medium">"She whispered <span class="highlight-word">so as to</span> avoid waking her younger brother."</div>
+                <div class="text-[11px] text-[#5a6862]">Followed by base verb <em>avoid</em> explaining why she whispered.</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#eef3ef] text-[#4a6b53] font-semibold text-[11px] shrink-0">Purpose</span>
+            </div>
+
+            <div class="calm-sand-box p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-medium">"The teacher explained the lesson again <span class="highlight-word">and</span> gave the students extra examples."</div>
+                <div class="text-[11px] text-[#5a6862]">Adds a second helpful action done by the teacher.</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#e6e2d8] text-[#2e3a35] font-semibold text-[11px] shrink-0">Addition</span>
+            </div>
+
+            <div class="calm-sand-box p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-medium">"The documentary was informative, and it was <span class="highlight-word">also</span> surprisingly entertaining."</div>
+                <div class="text-[11px] text-[#5a6862]">Adds another positive quality to the documentary.</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#e6e2d8] text-[#2e3a35] font-semibold text-[11px] shrink-0">Addition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Item DIY Practice Test -->
+        <div class="calm-sage-box p-4 space-y-3 border-2 border-[#b7cbbd]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#4a6b53] uppercase tracking-wide text-[11px]">DIY Practice Test • 1 Item (Conjunctions)</span>
+            <span class="text-[11px] text-[#5a6862]">Try It Yourself</span>
+          </div>
+          <p class="font-medium text-[#2e3a35]">
+            Read the sentence: <em>"He saved his pocket money <u>in order to</u> buy a new backpack."</em> Which choice correctly identifies the conjunction type and explains why?
+          </p>
+          <div class="space-y-1.5" id="diy-conjunctions-options">
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-conjunctions" value="A" class="accent-[#4a6b53]" />
+              <span>A) Addition conjunction — it adds pocket money to a backpack.</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-conjunctions" value="B" class="accent-[#4a6b53]" />
+              <span>B) Purpose conjunction — it states the goal (why he saved money).</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-conjunctions" value="C" class="accent-[#4a6b53]" />
+              <span>C) Addition conjunction — it connects two past-tense verbs.</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" class="btn-primary px-3.5 py-1.5 font-medium cursor-pointer" onclick="checkDiy('conjunctions')">Check Answer</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="revealDiy('conjunctions')">Show Explanation</button>
+          </div>
+          <div id="diy-conjunctions-feedback" class="hidden p-3 text-[12px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRESENT PERFECT TENSE -->
+    <section id="panel-perfect" role="tabpanel" aria-labelledby="tab-perfect" class="tab-panel hidden space-y-4">
+      <div class="calm-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6ebe6] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4a6b53]">Concept 4 • Task V</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e3a35]">Present Perfect Tense</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[#eef3ef] text-[#4a6b53] text-[11px] font-medium">have / has + Past Participle</span>
+        </div>
+
+        <div class="space-y-2.5 text-[#2e3a35]">
+          <p>
+            We use the <strong>Present Perfect Tense</strong> to talk about actions or states that began in the past and <strong>continue into the present</strong> (or have a clear connection to right now).
+          </p>
+          <div class="calm-sage-box p-3.5 space-y-2">
+            <div class="font-semibold text-[#4a6b53]">Structure &amp; Rewriting Strategy:</div>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Affirmative Form:</strong> <em>I / you / we / they</em> + <strong>have + past participle</strong> (e.g., <em>have lived, have studied, have had</em>); <em>he / she / it</em> + <strong>has + past participle</strong> (e.g., <em>has lived, has been</em>).</li>
+              <li><strong>Since vs. For:</strong> Use <strong>since</strong> with a starting point (<em>since 2022, since we were young, since last month</em>) and <strong>for</strong> with a period of time (<em>for two years, for a long time</em>).</li>
+              <li><strong>Rewriting Two Sentences into One:</strong> Combine the past starting point + present continuation into a single Present Perfect sentence (avoid repeating "still" awkwardly if the Present Perfect already expresses continuity).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sample Sentences -->
+        <div class="space-y-2.5">
+          <h3 class="font-semibold text-[#2e3a35]">Sample Sentences &amp; Transformations</h3>
+          <div class="space-y-2">
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="text-[11px] text-[#5a6862]">Original: "I started reading this book yesterday. I am still reading it now."</div>
+              <div class="font-medium">Present Perfect: "I <span class="highlight-word">have been reading</span> this book <span class="highlight-word">since yesterday</span>." (or "I <span class="highlight-word">have read</span> this book since yesterday.")</div>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="text-[11px] text-[#5a6862]">Original: "She moved to Bangkok in 2022. She still lives there."</div>
+              <div class="font-medium">Present Perfect: "She <span class="highlight-word">has lived</span> in Bangkok <span class="highlight-word">since 2022</span>."</div>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="text-[11px] text-[#5a6862]">Original: "We began studying English when we were young, and we continue studying it."</div>
+              <div class="font-medium">Present Perfect: "We <span class="highlight-word">have studied</span> English <span class="highlight-word">since we were young</span>."</div>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="text-[11px] text-[#5a6862]">Original: "He joined the football club two years ago, and he is still a member."</div>
+              <div class="font-medium">Present Perfect: "He <span class="highlight-word">has been</span> a member of the football club <span class="highlight-word">for two years</span>."</div>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="text-[11px] text-[#5a6862]">Original: "They bought that computer last month, and they still have it now."</div>
+              <div class="font-medium">Present Perfect: "They <span class="highlight-word">have had</span> that computer <span class="highlight-word">since last month</span>."</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Item DIY Practice Test -->
+        <div class="calm-sage-box p-4 space-y-3 border-2 border-[#b7cbbd]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#4a6b53] uppercase tracking-wide text-[11px]">DIY Practice Test • 1 Item (Present Perfect)</span>
+            <span class="text-[11px] text-[#5a6862]">Try It Yourself</span>
+          </div>
+          <p class="font-medium text-[#2e3a35]">
+            Rewrite using the Present Perfect Tense: <em>"She moved to Bangkok in 2022. She still lives there."</em>
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="diy-perfect-input" type="text" placeholder="Type Present Perfect sentence..." class="calm-input w-full sm:w-80" />
+            <button type="button" class="btn-primary px-3.5 py-1.5 font-medium cursor-pointer" onclick="checkDiy('perfect')">Check Answer</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="revealDiy('perfect')">Show Explanation</button>
+          </div>
+          <div id="diy-perfect-feedback" class="hidden p-3 text-[12px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VERB + PREPOSITION -->
+    <section id="panel-prepositions" role="tabpanel" aria-labelledby="tab-prepositions" class="tab-panel hidden space-y-4">
+      <div class="calm-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6ebe6] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4a6b53]">Concept 5 • Task VI</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e3a35]">Verb &amp; Adjective + Preposition Collocations</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[#eef3ef] text-[#4a6b53] text-[11px] font-medium">of • to • for • about • in</span>
+        </div>
+
+        <div class="space-y-2.5 text-[#2e3a35]">
+          <p>
+            Certain verbs and adjective phrases naturally pair with specific prepositions. Learning these fixed pairings helps you choose the exact preposition quickly during exams.
+          </p>
+          <div class="calm-sage-box p-3.5">
+            <div class="font-semibold text-[#4a6b53] mb-1.5">Word Bank Pairings from Your Exam:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              <div class="bg-white p-2.5 rounded border border-[#dce2dc]">
+                <span class="highlight-word">afraid of</span> + noun/gerund
+                <div class="text-[11px] text-[#5a6862] mt-0.5">feeling fear toward something</div>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-[#dce2dc]">
+                <span class="highlight-word">listen to</span> + person/sound
+                <div class="text-[11px] text-[#5a6862] mt-0.5">paying attention to speech/audio</div>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-[#dce2dc]">
+                <span class="highlight-word">apologize for</span> + noun/-ing
+                <div class="text-[11px] text-[#5a6862] mt-0.5">saying sorry for a mistake/delay</div>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-[#dce2dc]">
+                <span class="highlight-word">talk about</span> + topic
+                <div class="text-[11px] text-[#5a6862] mt-0.5">discussing a subject or plan</div>
+              </div>
+              <div class="bg-white p-2.5 rounded border border-[#dce2dc]">
+                <span class="highlight-word">interested in</span> + topic/-ing
+                <div class="text-[11px] text-[#5a6862] mt-0.5">curious about or enjoying a topic</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Sentences -->
+        <div class="space-y-2.5">
+          <h3 class="font-semibold text-[#2e3a35]">Sample Sentences</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"She is <span class="highlight-word">afraid of</span> spiders, even small ones."</div>
+              <p class="text-[11px] text-[#5a6862]">Use <strong>of</strong> after <em>afraid</em>.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"Please <span class="highlight-word">listen to</span> your teacher carefully during class."</div>
+              <p class="text-[11px] text-[#5a6862]">Use <strong>to</strong> after <em>listen</em>.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"He <span class="highlight-word">apologized for</span> being late to the group project."</div>
+              <p class="text-[11px] text-[#5a6862]">Use <strong>for</strong> after <em>apologized</em> before a reason or <em>-ing</em> verb.</p>
+            </div>
+            <div class="calm-sand-box p-3 space-y-1">
+              <div class="font-medium">"We <span class="highlight-word">talked about</span> our weekend plans, and I am <span class="highlight-word">interested in</span> science experiments."</div>
+              <p class="text-[11px] text-[#5a6862]"><strong>Talked about</strong> names the topic; <strong>interested in</strong> introduces a subject of interest.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Item DIY Practice Test -->
+        <div class="calm-sage-box p-4 space-y-3 border-2 border-[#b7cbbd]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#4a6b53] uppercase tracking-wide text-[11px]">DIY Practice Test • 1 Item (Verb + Preposition)</span>
+            <span class="text-[11px] text-[#5a6862]">Try It Yourself</span>
+          </div>
+          <p class="font-medium text-[#2e3a35]">
+            Choose the preposition that completes both sentences accurately: <em>"She apologized _____ forgetting her notebook, and he is interested _____ robotics."</em>
+          </p>
+          <div class="space-y-1.5" id="diy-prepositions-options">
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-prepositions" value="A" class="accent-[#4a6b53]" />
+              <span>A) to / about</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-prepositions" value="B" class="accent-[#4a6b53]" />
+              <span>B) for / in</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+              <input type="radio" name="diy-prepositions" value="C" class="accent-[#4a6b53]" />
+              <span>C) of / to</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" class="btn-primary px-3.5 py-1.5 font-medium cursor-pointer" onclick="checkDiy('prepositions')">Check Answer</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="revealDiy('prepositions')">Show Explanation</button>
+          </div>
+          <div id="diy-prepositions-feedback" class="hidden p-3 text-[12px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 20-ITEM COMPREHENSIVE PRACTICE TEST -->
+    <section id="panel-test20" role="tabpanel" aria-labelledby="tab-test20" class="tab-panel hidden space-y-4">
+      <div class="calm-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#e6ebe6] pb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4a6b53]">Comprehensive Check • 20 Items</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e3a35]">20-Item Semester 2 Practice Test</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn-primary px-4 py-1.5 font-semibold cursor-pointer" onclick="gradeFullTest()">Check All Answers</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="resetFullTest()">Reset</button>
+          </div>
+        </div>
+
+        <p class="text-[#5a6862]">
+          This practice test has <strong>20 items</strong> (4 items for each of the 5 grammar topics). Complete the questions, then click <strong>Check All Answers</strong> to see your total score, topic breakdown, and explanations.
+        </p>
+
+        <!-- Score Summary Box (Hidden until graded) -->
+        <div id="test20-summary" class="hidden calm-sage-box p-4 space-y-3 border-2 border-[#8cb598]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="test20-total-score" class="text-base font-bold text-[#2e3a35]"></div>
+            <span id="test20-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-[#4a6b53] border border-[#b7cbbd]"></span>
+          </div>
+          <div id="test20-topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-[11px]"></div>
+        </div>
+
+        <!-- Dynamic 20-Item Container -->
+        <div id="test20-container" class="space-y-3.5"></div>
+
+        <!-- Bottom Submit Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e6ebe6]">
+          <span class="text-[11px] text-[#5a6862]">Tip: Text answers accept common valid variations (case-insensitive).</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn-primary px-4 py-1.5 font-semibold cursor-pointer" onclick="gradeFullTest()">Check All Answers</button>
+            <button type="button" class="btn-secondary px-3 py-1.5 cursor-pointer" onclick="resetFullTest()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * Tab switching controller with ARIA state management.
+     */
+    function switchTab(tabKey) {
+      const tabs = ['extreme', 'compound', 'conjunctions', 'perfect', 'prepositions', 'test20'];
+      tabs.forEach((key) => {
+        const btn = document.getElementById('tab-' + key);
+        const panel = document.getElementById('panel-' + key);
+        const isSelected = key === tabKey;
+        if (btn) {
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        }
+        if (panel) {
+          if (isSelected) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    /**
+     * Normalizes user text input for flexible comparison.
+     */
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,!?]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /**
+     * 1-Item DIY Practice Test Data per Concept Tab.
+     */
+    const diyData = {
+      extreme: {
+        type: 'radio',
+        name: 'diy-extreme',
+        correct: 'B',
+        explanation: 'Correct answer: B) freezing and starving. "Freezing" is the extreme adjective for very cold, and "starving" is the extreme adjective for very hungry. Avoid putting "very" before non-gradable extreme adjectives.'
+      },
+      compound: {
+        type: 'text',
+        inputId: 'diy-compound-input',
+        accepted: ['hand-crafted', 'handcrafted', 'hand crafted'],
+        explanation: 'Correct answer: hand-crafted. It combines "hand" and "crafted" as a compound adjective describing the wooden sculpture.'
+      },
+      conjunctions: {
+        type: 'radio',
+        name: 'diy-conjunctions',
+        correct: 'B',
+        explanation: 'Correct answer: B) Purpose conjunction. "In order to" introduces the goal or reason (why he saved his pocket money).'
+      },
+      perfect: {
+        type: 'text',
+        inputId: 'diy-perfect-input',
+        accepted: [
+          'she has lived in bangkok since 2022',
+          'she has lived in bangkok since 2022.'
+        ],
+        explanation: 'Correct answer: "She has lived in Bangkok since 2022." Use "has + past participle (lived)" with "since" before the starting year 2022.'
+      },
+      prepositions: {
+        type: 'radio',
+        name: 'diy-prepositions',
+        correct: 'B',
+        explanation: 'Correct answer: B) for / in. We say "apologize for + noun/gerund" and "interested in + topic/noun".'
+      }
+    };
+
+    function renderDiyFeedback(topic, isCorrect, message) {
+      const box = document.getElementById('diy-' + topic + '-feedback');
+      if (!box) return;
+      box.classList.remove('hidden', 'feedback-ok', 'feedback-warn');
+      box.classList.add(isCorrect ? 'feedback-ok' : 'feedback-warn');
+      box.innerHTML = message;
+    }
+
+    function checkDiy(topic) {
+      const item = diyData[topic];
+      if (!item) return;
+
+      if (item.type === 'radio') {
+        const chosen = document.querySelector(`input[name="${item.name}"]:checked`);
+        if (!chosen) {
+          renderDiyFeedback(topic, false, 'Please select an option first, or click <strong>Show Explanation</strong>.');
+          return;
+        }
+        const ok = chosen.value === item.correct;
+        renderDiyFeedback(
+          topic,
+          ok,
+          `<strong>${ok ? 'Nice work!' : 'Not quite.'}</strong> ${item.explanation}`
+        );
+      } else {
+        const inputEl = document.getElementById(item.inputId);
+        const val = normalizeText(inputEl ? inputEl.value : '');
+        if (!val) {
+          renderDiyFeedback(topic, false, 'Please type your answer first, or click <strong>Show Explanation</strong>.');
+          return;
+        }
+        const ok = item.accepted.includes(val);
+        renderDiyFeedback(
+          topic,
+          ok,
+          `<strong>${ok ? 'Great job!' : 'Check your answer.'}</strong> ${item.explanation}`
+        );
+      }
+    }
+
+    function revealDiy(topic) {
+      const item = diyData[topic];
+      if (!item) return;
+      renderDiyFeedback(topic, true, `<strong>Answer &amp; Explanation:</strong> ${item.explanation}`);
+    }
+
+    /**
+     * 20-Item Comprehensive Practice Test Data (4 items per topic across all 5 concepts).
+     */
+    const fullTestItems = [
+      // 1-4: Extreme Adjectives
+      {
+        num: 1,
+        topic: 'Extreme Adjectives',
+        type: 'mc',
+        prompt: 'Which word is an extreme adjective that means "very big"?',
+        options: ['A) tiny', 'B) enormous', 'C) quiet', 'D) narrow'],
+        answer: 'B',
+        explanation: '"Enormous" means extremely large or very big.'
+      },
+      {
+        num: 2,
+        topic: 'Extreme Adjectives',
+        type: 'text',
+        prompt: 'Write the extreme adjective from the beach/swimmers set that means "very funny".',
+        placeholder: 'Type extreme adjective...',
+        accepted: ['hilarious'],
+        explanation: '"Hilarious" means extremely funny or amusing.'
+      },
+      {
+        num: 3,
+        topic: 'Extreme Adjectives',
+        type: 'mc',
+        prompt: 'Which sentence uses an intensifier naturally with an extreme adjective?',
+        options: [
+          'A) The ocean water was very freezing.',
+          'B) We were very starving after the hike.',
+          'C) The mountain view was absolutely magnificent.',
+          'D) That joke was very hilarious.'
+        ],
+        answer: 'C',
+        explanation: '"Absolutely magnificent" pairs a non-gradable extreme adjective with "absolutely" rather than "very".'
+      },
+      {
+        num: 4,
+        topic: 'Extreme Adjectives',
+        type: 'text',
+        prompt: 'Complete the pair: "very cold" = __________.',
+        placeholder: 'Type extreme adjective...',
+        accepted: ['freezing'],
+        explanation: '"Freezing" is the extreme adjective equivalent of "very cold".'
+      },
+
+      // 5-8: Compound Adjectives
+      {
+        num: 5,
+        topic: 'Compound Adjectives',
+        type: 'mc',
+        prompt: 'Which expression is a compound adjective from the Great Wall passage?',
+        options: ['A) stone-built', 'B) quickly', 'C) landmark', 'D) visitors'],
+        answer: 'A',
+        explanation: '"Stone-built" joins two words to form a compound adjective describing stone construction.'
+      },
+      {
+        num: 6,
+        topic: 'Compound Adjectives',
+        type: 'text',
+        prompt: 'Fill in the hyphenated compound adjective: "The Great Wall is a __________ symbol of history and culture." (famous / widely known)',
+        placeholder: 'e.g., well-known',
+        accepted: ['well-known', 'well known', 'wellknown'],
+        explanation: '"Well-known" is a compound adjective meaning famous or widely recognized.'
+      },
+      {
+        num: 7,
+        topic: 'Compound Adjectives',
+        type: 'mc',
+        prompt: 'Which phrase correctly uses a compound adjective before a noun?',
+        options: [
+          'A) a ten-minutes break',
+          'B) a ten-minute break',
+          'C) a tens-minute break',
+          'D) a ten minute-break'
+        ],
+        answer: 'B',
+        explanation: 'In a number + noun compound adjective before a noun, the noun stays singular: "ten-minute".'
+      },
+      {
+        num: 8,
+        topic: 'Compound Adjectives',
+        type: 'text',
+        prompt: 'Write the hyphenated compound adjective meaning "crafted by hand".',
+        placeholder: 'Type compound adjective...',
+        accepted: ['hand-crafted', 'handcrafted', 'hand crafted'],
+        explanation: '"Hand-crafted" means made or crafted by hand.'
+      },
+
+      // 9-12: Conjunctions (Addition & Purpose)
+      {
+        num: 9,
+        topic: 'Conjunctions',
+        type: 'mc',
+        prompt: 'The scientist recorded the results carefully ______ she could analyse them more accurately later.',
+        options: ['A) so that', 'B) to', 'C) as well'],
+        answer: 'A',
+        explanation: '"So that" is followed by a clause with a subject and verb/modal ("she could analyse") to show purpose.'
+      },
+      {
+        num: 10,
+        topic: 'Conjunctions',
+        type: 'mc',
+        prompt: 'She kept the door slightly open ______ hear when the visitors arrived.',
+        options: ['A) and', 'B) furthermore', 'C) in order to'],
+        answer: 'C',
+        explanation: '"In order to + base verb (hear)" expresses the purpose of keeping the door open.'
+      },
+      {
+        num: 11,
+        topic: 'Conjunctions',
+        type: 'mc',
+        prompt: 'Is "and" in "We cleaned the classroom and decorated it for the event" an addition or purpose conjunction?',
+        options: ['A) Addition conjunction', 'B) Purpose conjunction'],
+        answer: 'A',
+        explanation: '"And" connects a second action ("decorated it"), making it an addition conjunction.'
+      },
+      {
+        num: 12,
+        topic: 'Conjunctions',
+        type: 'mc',
+        prompt: 'Is "so as to" in "She whispered so as to avoid waking her younger brother" an addition or purpose conjunction?',
+        options: ['A) Addition conjunction', 'B) Purpose conjunction'],
+        answer: 'B',
+        explanation: '"So as to" states why she whispered (to avoid waking her brother), so it is a purpose conjunction.'
+      },
+
+      // 13-16: Present Perfect Tense
+      {
+        num: 13,
+        topic: 'Present Perfect',
+        type: 'mc',
+        prompt: 'Which sentence correctly rewrites "We began studying English when we were young, and we continue studying it" in the Present Perfect?',
+        options: [
+          'A) We have studied English since we were young.',
+          'B) We has studied English for we were young.',
+          'C) We are study English since we were young.'
+        ],
+        answer: 'A',
+        explanation: '"We" takes "have + past participle (studied)" and "since" before the starting point "we were young".'
+      },
+      {
+        num: 14,
+        topic: 'Present Perfect',
+        type: 'text',
+        prompt: 'Rewrite in Present Perfect: "He joined the football club two years ago, and he is still a member."',
+        placeholder: 'Type Present Perfect sentence...',
+        accepted: [
+          'he has been a member of the football club for two years',
+          'he has been a member of the football club for two years.'
+        ],
+        explanation: 'Use "has been" with "for two years" to show a state continuing for a duration of two years.'
+      },
+      {
+        num: 15,
+        topic: 'Present Perfect',
+        type: 'text',
+        prompt: 'Rewrite in Present Perfect: "They bought that computer last month, and they still have it now."',
+        placeholder: 'Type Present Perfect sentence...',
+        accepted: [
+          'they have had that computer since last month',
+          'they have had that computer since last month.'
+        ],
+        explanation: 'Use "have had" (past participle of have is "had") with "since last month".'
+      },
+      {
+        num: 16,
+        topic: 'Present Perfect',
+        type: 'mc',
+        prompt: 'Choose the correct Present Perfect verb form for: "I ______ reading this book since yesterday."',
+        options: ['A) have been', 'B) has been', 'C) am'],
+        answer: 'A',
+        explanation: '"I" pairs with "have been" in the present perfect continuous ("have been reading") for an ongoing action since yesterday.'
+      },
+
+      // 17-20: Verb + Preposition
+      {
+        num: 17,
+        topic: 'Verb + Preposition',
+        type: 'mc',
+        prompt: 'She is afraid ______ spiders.',
+        options: ['A) in', 'B) of', 'C) to', 'D) for'],
+        answer: 'B',
+        explanation: 'The standard collocation is "afraid of".'
+      },
+      {
+        num: 18,
+        topic: 'Verb + Preposition',
+        type: 'text',
+        prompt: 'Complete with the correct preposition: "Please listen ______ your teacher."',
+        placeholder: 'Type preposition...',
+        accepted: ['to'],
+        explanation: 'The verb "listen" is followed by "to" before a person or sound.'
+      },
+      {
+        num: 19,
+        topic: 'Verb + Preposition',
+        type: 'text',
+        prompt: 'Complete with the correct preposition: "He apologized ______ being late."',
+        placeholder: 'Type preposition...',
+        accepted: ['for'],
+        explanation: '"Apologize for" is used before a reason or -ing verb.'
+      },
+      {
+        num: 20,
+        topic: 'Verb + Preposition',
+        type: 'mc',
+        prompt: 'We talked ______ our weekend plans, and I am interested ______ science experiments.',
+        options: [
+          'A) about / in',
+          'B) for / of',
+          'C) to / about',
+          'D) in / to'
+        ],
+        answer: 'A',
+        explanation: '"Talked about" introduces a topic, and "interested in" introduces a subject of interest.'
+      }
+    ];
+
+    /**
+     * Renders all 20 practice test items into #test20-container.
+     */
+    function renderFullTest() {
+      const container = document.getElementById('test20-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      fullTestItems.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'calm-sand-box p-3.5 space-y-2.5';
+        card.id = `q20-card-${item.num}`;
+
+        let inputHtml = '';
+        if (item.type === 'mc') {
+          inputHtml = `<div class="space-y-1.5">`;
+          item.options.forEach((optText) => {
+            const letter = optText.trim().charAt(0);
+            inputHtml += `
+              <label class="flex items-center gap-2 p-2 rounded bg-white border border-[#dce2dc] cursor-pointer">
+                <input type="radio" name="q20-${item.num}" value="${letter}" class="accent-[#4a6b53]" />
+                <span>${optText}</span>
+              </label>
+            `;
+          });
+          inputHtml += `</div>`;
+        } else {
+          inputHtml = `
+            <input type="text" id="q20-input-${item.num}" placeholder="${item.placeholder || 'Type your answer...'}" class="calm-input w-full sm:w-80" />
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[#2e3a35]">Item ${item.num}.</span>
+            <span class="px-2 py-0.5 rounded bg-[#eef3ef] text-[#4a6b53] text-[11px] font-medium">${item.topic}</span>
+          </div>
+          <p class="font-medium text-[#2e3a35]">${item.prompt}</p>
+          ${inputHtml}
+          <div id="q20-fb-${item.num}" class="hidden p-2.5 text-[11px]"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Grades all 20 items, displays total and topic-by-topic scores, and reveals explanations.
+     */
+    function gradeFullTest() {
+      let totalCorrect = 0;
+      const topicStats = {
+        'Extreme Adjectives': { correct: 0, total: 4 },
+        'Compound Adjectives': { correct: 0, total: 4 },
+        'Conjunctions': { correct: 0, total: 4 },
+        'Present Perfect': { correct: 0, total: 4 },
+        'Verb + Preposition': { correct: 0, total: 4 }
+      };
+
+      fullTestItems.forEach((item) => {
+        let isCorrect = false;
+        let userAnsDisplay = '';
+
+        if (item.type === 'mc') {
+          const checked = document.querySelector(`input[name="q20-${item.num}"]:checked`);
+          const val = checked ? checked.value : '';
+          userAnsDisplay = val || 'No answer';
+          isCorrect = val === item.answer;
+        } else {
+          const el = document.getElementById(`q20-input-${item.num}`);
+          const raw = el ? el.value : '';
+          const norm = normalizeText(raw);
+          userAnsDisplay = raw.trim() || 'No answer';
+          isCorrect = norm.length > 0 && item.accepted.includes(norm);
+        }
+
+        if (isCorrect) {
+          totalCorrect += 1;
+          topicStats[item.topic].correct += 1;
+        }
+
+        const fb = document.getElementById(`q20-fb-${item.num}`);
+        if (fb) {
+          fb.classList.remove('hidden', 'feedback-ok', 'feedback-warn');
+          fb.classList.add(isCorrect ? 'feedback-ok' : 'feedback-warn');
+          fb.innerHTML = `
+            <div><strong>${isCorrect ? 'Correct' : 'Incorrect'}</strong> (Your answer: <em>${escapeHtml(userAnsDisplay)}</em>) — ${item.explanation}</div>
+          `;
+        }
+      });
+
+      const summary = document.getElementById('test20-summary');
+      const totalScoreEl = document.getElementById('test20-total-score');
+      const badgeEl = document.getElementById('test20-badge');
+      const breakdownEl = document.getElementById('test20-topic-breakdown');
+
+      if (summary && totalScoreEl && badgeEl && breakdownEl) {
+        summary.classList.remove('hidden');
+        const pct = Math.round((totalCorrect / 20) * 100);
+        totalScoreEl.textContent = `Score: ${totalCorrect} / 20 (${pct}%)`;
+
+        if (pct >= 85) {
+          badgeEl.textContent = 'Exam Ready • Strong Mastery';
+        } else if (pct >= 65) {
+          badgeEl.textContent = 'Good Progress • Review Missed Items';
+        } else {
+          badgeEl.textContent = 'Keep Practicing • Revisit Concept Tabs';
+        }
+
+        breakdownEl.innerHTML = Object.entries(topicStats)
+          .map(([topic, st]) => `
+            <div class="bg-white p-2.5 rounded border border-[#dce2dc]">
+              <div class="font-semibold text-[#2e3a35]">${topic}</div>
+              <div class="text-[#4a6b53] font-medium mt-0.5">${st.correct} / ${st.total} correct</div>
+            </div>
+          `)
+          .join('');
+      }
+
+      summary?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Resets all inputs and feedback in the 20-item practice test.
+     */
+    function resetFullTest() {
+      renderFullTest();
+      const summary = document.getElementById('test20-summary');
+      if (summary) summary.classList.add('hidden');
+    }
+
+    /**
+     * Escapes HTML special characters when echoing user input into feedback boxes.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize 20-item test on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFullTest();
+    });
+  </script>
+</body>
+</html>
